@@ -20,6 +20,10 @@ html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font:13px/
 header.top{display:flex;align-items:center;gap:8px;padding:0 14px 0 16px;border-bottom:1px solid var(--line);background:var(--panel)}
 .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:16px;letter-spacing:-.01em}
 .top-actions{margin-left:auto;display:flex;gap:6px;align-items:center}
+.top-actions .tnav{width:34px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;color:var(--dim)}
+.top-actions .tnav:hover{color:var(--text)}
+.top-actions .danger{color:#ff9b9b;border-color:#5c2a2a}
+.top-actions .danger:hover{background:#3a1d1d;border-color:#7c3a3a;color:#fff}
 .vsep{width:1px;height:22px;background:var(--line2);margin:0 4px}
 button{background:var(--panel2);color:var(--text);border:1px solid var(--line2);border-radius:8px;padding:7px 12px;font:500 12.5px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:background .12s,border-color .12s}
 button:hover{background:var(--panel3);border-color:#45454d}
@@ -61,8 +65,10 @@ button.ghost:disabled:hover{background:transparent;border-color:transparent}
 .zoom button:hover{background:var(--panel3)}
 .zoom .zval{min-width:58px;font-variant-numeric:tabular-nums;color:var(--dim)}
 input[type=range]{accent-color:#fff;height:18px;cursor:pointer;margin:0}
-input[type=text],input[type=number]{background:#0f0f12;color:var(--text);border:1px solid var(--line2);border-radius:8px;padding:6px 8px;font:500 12.5px Inter,system-ui,sans-serif;min-width:0;font-variant-numeric:tabular-nums}
-input[type=text]:focus,input[type=number]:focus{outline:none;border-color:#9a9aa3}
+input[type=text],input[type=number],select,textarea{background:#0f0f12;color:var(--text);border:1px solid var(--line2);border-radius:8px;padding:6px 8px;font:500 12.5px Inter,system-ui,sans-serif;min-width:0;font-variant-numeric:tabular-nums}
+input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{outline:none;border-color:#9a9aa3}
+textarea{width:100%;resize:vertical;min-height:64px;line-height:1.4}
+.ctl select{max-width:180px;width:100%}
 input[type=number]::-webkit-inner-spin-button{opacity:.5}
 .panel{border-right:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;min-height:0}
 .tabs{display:flex;border-bottom:1px solid var(--line);flex:none}
@@ -77,14 +83,15 @@ h3{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--dim)
 .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .row + .row{margin-top:8px}
 .row > .fill{flex:1}
-.ctl{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:36px;padding:2px 0}
+.ctl{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:36px;padding:2px 0;flex-wrap:wrap}
+.ctl > .seg{flex-wrap:nowrap}
 .ctl > span:first-child{color:#cfcfd5}
 .ns{display:flex;align-items:center;gap:8px;flex:1;max-width:180px}
 .ns input[type=range]{flex:1;min-width:0}
 .ns input[type=number]{width:56px;flex:none}
 .unit{display:flex;align-items:center;gap:6px;color:var(--dim)}
 .unit input{width:76px}
-.seg{display:inline-flex;background:#0f0f12;border:1px solid var(--line2);border-radius:9px;padding:2px;gap:2px;flex-wrap:wrap}
+.seg{display:inline-flex;background:#0f0f12;border:1px solid var(--line2);border-radius:9px;padding:2px;gap:2px;flex-wrap:nowrap}
 .seg button{border:0;background:transparent;color:var(--dim);padding:5px 10px;border-radius:7px;font-size:12px;display:inline-flex;align-items:center;gap:6px}
 .seg button:hover{color:var(--text);background:transparent}
 .seg button.on{background:#fff;color:#0c0c0e}
@@ -206,6 +213,33 @@ button.big{width:100%;padding:12px;font-size:14px;margin-top:12px}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#1f1f24;border:1px solid var(--line2);color:var(--text);padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:.2s;max-width:min(560px,90vw);z-index:90;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 #toast.err{border-color:#7a3333;background:#2a1a1a}
+/* captions + timeline */
+.cap-list{display:flex;flex-direction:column;gap:4px;max-height:170px;overflow:auto;margin-top:8px}
+.cap-item{display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);cursor:pointer;text-align:left;font-size:12px}
+.cap-item:hover{background:var(--panel3);border-color:var(--line2)}
+.cap-item.on{border-color:#fff;background:#202025}
+.cap-item .cap-t{color:var(--dim);font-variant-numeric:tabular-nums;font-size:11px;white-space:nowrap}
+.cap-item .cap-s{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cap-tl{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 8px;display:flex;flex-direction:column;gap:6px;flex:none}
+.cap-tl-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cap-tl-head b{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--dim);margin-right:4px}
+.cap-tl-head button{padding:4px 8px;font-size:11.5px}
+#capTimeline{display:block;width:100%;height:76px;border-radius:7px;background:#0f0f12;border:1px solid var(--line);cursor:pointer;touch-action:none}
+.mute-btn{width:34px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.mute-btn.off{color:var(--dim)}
+.vol{display:inline-flex;align-items:center;gap:7px;flex:none}
+.vol input[type=range]{flex:none;width:86px;min-width:0}
+.vol span{font:600 11.5px Inter,system-ui;font-variant-numeric:tabular-nums;color:var(--dim);min-width:34px}
+.fontbtn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:180px;font-size:13px}
+.fontbtn::after{content:"";width:6px;height:6px;border-right:1.6px solid var(--dim);border-bottom:1.6px solid var(--dim);transform:rotate(45deg) translateY(-2px);flex:none}
+.font-pop{position:fixed;z-index:82;width:262px;max-height:min(60vh,380px);overflow:auto;background:#1b1b1f;border:1px solid #3a3a42;border-radius:12px;padding:6px;box-shadow:0 18px 44px rgba(0,0,0,.6)}
+.font-pop .fcat{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);padding:8px 8px 3px}
+.font-pop .fitem{display:block;width:100%;text-align:left;padding:6px 9px;border:0;background:transparent;color:var(--text);border-radius:7px;font-size:17px;line-height:1.3;white-space:normal}
+.font-pop .fitem:hover{background:var(--panel3)}
+.font-pop .fitem.on{background:#fff;color:#0c0c0e}
+.cap-item .cap-c{font-size:10px;color:#9ad;border:1px solid #2f4a5c;border-radius:20px;padding:0 5px;flex:none}
+.import-parts{margin:10px 0 4px;border-top:1px solid var(--line);padding-top:8px}
+@media (prefers-reduced-motion: reduce){*{transition:none !important}}
 @media (max-width: 920px){
   #app{height:auto;min-height:100vh}
   .main{grid-template-columns:1fr}
@@ -222,10 +256,11 @@ button.big{width:100%;padding:12px;font-size:14px;margin-top:12px}
       ReLab
     </div>
     <div class="top-actions">
-      <button id="btnUndo" class="ghost" title="Undo (Ctrl+Z)">Undo</button>
-      <button id="btnRedo" class="ghost" title="Redo (Ctrl+Shift+Z)">Redo</button>
+      <button id="btnUndo" class="ghost tnav" title="Undo (Ctrl+Z)" aria-label="Undo"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h9a7 7 0 0 1 0 14h-3"/></svg></button>
+      <button id="btnRedo" class="ghost tnav" title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9h-9a7 7 0 0 0 0 14h3"/></svg></button>
       <span class="vsep"></span>
-      <button id="btnNew" class="ghost" title="Clear everything and start over">New project</button>
+      <button id="btnImport" class="ghost" title="Import settings from a file, or export yours to one">Import or export settings</button>
+      <button id="btnNew" class="danger" title="Clear everything and start over">Reset everything</button>
       <button id="btnExportOpen" class="primary">Export video</button>
     </div>
   </header>
@@ -234,6 +269,7 @@ button.big{width:100%;padding:12px;font-size:14px;margin-top:12px}
       <nav class="tabs">
         <button data-tab="tracks" class="on">Tracks</button>
         <button data-tab="style">Style</button>
+        <button data-tab="captions">Captions</button>
       </nav>
 
       <div class="tab-body" id="tab-tracks">
@@ -271,9 +307,11 @@ button.big{width:100%;padding:12px;font-size:14px;margin-top:12px}
         <div class="section">
           <h3>Background</h3>
           <div class="ctl"><span>Behind the tracks</span>
-            <div class="seg" data-k="bgMode"><button data-v="color">Color</button><button data-v="media">Picture / video</button></div>
+            <div class="seg" data-k="bgMode"><button data-v="color">Color</button><button data-v="gradient">Gradient</button><button data-v="media">Picture / video</button></div>
           </div>
           <div class="ctl" data-show="bgMode=color"><span>Background color</span><button class="swatch" data-color="bgColor"><i></i></button></div>
+          <div class="ctl" data-show="bgMode=gradient"><span>Top color</span><button class="swatch" data-color="bgColor"><i></i></button></div>
+          <div class="ctl" data-show="bgMode=gradient"><span>Bottom color</span><button class="swatch" data-color="bgColor2"><i></i></button></div>
           <div data-show="bgMode=media">
             <div class="media" data-slot="bg"></div>
             <div class="ctl"><span>Darken</span><div class="ns"><input type="range" data-k="bgDim" min="0" max="0.95" step="0.01" data-pct><input type="number" data-k="bgDim" min="0" max="95" step="1" data-pct></div></div>
@@ -287,10 +325,18 @@ button.big{width:100%;padding:12px;font-size:14px;margin-top:12px}
           <h3>Profile pictures</h3>
           <div class="ctl"><span>Show pictures</span><label class="switch"><input type="checkbox" data-k="avatars"><span></span></label></div>
           <div data-show="avatars=true">
-            <div class="ctl"><span>Size</span><div class="ns"><input type="range" data-k="avatarSize" min="0.3" max="1" step="0.01" data-pct><input type="number" data-k="avatarSize" min="30" max="100" step="1" data-pct></div></div>
+            <div class="ctl"><span>Position</span><div class="seg" data-k="avatarPos"><button data-v="left">Track left</button><button data-v="bottom">Bottom</button></div></div>
+            <div class="ctl"><span>Size</span><div class="ns"><input type="range" data-k="avatarSize" min="0.3" max="2.5" step="0.01" data-pct><input type="number" data-k="avatarSize" min="30" max="250" step="1" data-pct></div></div>
+            <div class="ctl"><span>Opacity</span><div class="ns"><input type="range" data-k="avatarOpacity" min="0" max="1" step="0.01" data-pct><input type="number" data-k="avatarOpacity" min="0" max="100" step="1" data-pct></div></div>
             <div class="ctl"><span>Darken when quiet</span><div class="ns"><input type="range" data-k="avatarDim" min="0" max="0.95" step="0.01" data-pct><input type="number" data-k="avatarDim" min="0" max="95" step="1" data-pct></div></div>
             <div class="ctl"><span>Border</span><div class="ns"><input type="range" data-k="avatarRing" min="0" max="12" step="1"><input type="number" data-k="avatarRing" min="0" max="12" step="1"></div></div>
             <div class="ctl" data-show="avatarRing=1|2|3|4|5|6|7|8|9|10|11|12"><span>Border color</span><button class="swatch" data-color="avatarRingColor"><i></i></button></div>
+            <div data-show="avatarPos=bottom">
+              <div class="ctl"><span>Per row (0 = auto)</span><div class="ns"><input type="range" data-k="avatarCols" min="0" max="8" step="1"><input type="number" data-k="avatarCols" min="0" max="8" step="1"></div></div>
+              <div class="ctl"><span>Vertical position</span><div class="ns"><input type="range" data-k="avatarY" min="0" max="1" step="0.01" data-pct><input type="number" data-k="avatarY" min="0" max="100" step="1" data-pct></div></div>
+              <div class="ctl"><span>Name label</span><div class="seg" data-k="avatarName"><button data-v="off">Off</button><button data-v="above">Above</button><button data-v="below">Below</button></div></div>
+              <div class="ctl" data-show="avatarName=above|below"><span>Name color</span><button class="swatch" data-color="avatarNameColor"><i></i></button></div>
+            </div>
             <div class="ctl"><span>One person, several tracks</span><div class="seg" data-k="avatarGroup"><button data-v="each" title="Each of their tracks gets its own picture">Each track</button><button data-v="once" title="Tracks next to each other share one bigger picture">Shared</button></div></div>
           </div>
           <p class="note">Choose a picture for a track on the Tracks tab. Pictures darken while their track is quiet.</p>
@@ -307,6 +353,103 @@ button.big{width:100%;padding:12px;font-size:14px;margin-top:12px}
           <div class="ctl"><span>Playhead line</span><label class="switch"><input type="checkbox" data-k="showPlayhead"><span></span></label></div>
         </div>
         <button id="btnResetStyle" class="ghost" style="width:100%">Reset style to default</button>
+      </div>
+
+      <div class="tab-body" id="tab-captions" hidden>
+        <div class="section">
+          <h3>Apply changes to</h3>
+          <div class="ctl"><span>Editing</span>
+            <div class="seg" id="capScope"><button data-v="all" class="on">All captions</button><button data-v="one">This caption</button></div>
+          </div>
+          <p class="note" id="capScopeNote">Style changes below apply to every caption. Pick “This caption” to give one caption its own look.</p>
+        </div>
+
+        <div class="section">
+          <h3>Caption cues</h3>
+          <div class="row"><button id="btnAddCap" class="primary fill">+ Add caption at playhead</button></div>
+          <div id="capSelBox" hidden style="margin-top:10px">
+            <textarea id="capText" placeholder="Type caption text…" aria-label="Caption text" spellcheck="true"></textarea>
+            <div class="range-row">
+              <label>Start (s) <span class="inline"><input type="number" id="capStart" step="0.05" min="0"><button id="capStartHere" title="Use playhead">Here</button></span></label>
+              <label>End (s) <span class="inline"><input type="number" id="capEnd" step="0.05" min="0.1"><button id="capEndHere" title="Use playhead">Here</button></span></label>
+            </div>
+            <div class="ctl" data-show="capPos=track|avatar" style="margin-top:6px"><span>Attach to track</span><select id="capTrack" aria-label="Attach caption to track"></select></div>
+            <div class="row" style="margin-top:8px">
+              <button id="btnCapJump">Jump</button>
+              <button id="btnCapDup">Duplicate</button>
+              <span class="fill"></span>
+              <button id="btnCapDel" class="danger">Delete</button>
+            </div>
+          </div>
+          <div id="capList" class="cap-list"></div>
+        </div>
+
+        <div class="section">
+          <h3>Placement</h3>
+          <div class="ctl"><span>Position</span>
+            <div class="seg" data-k="capPos"><button data-v="manual">Manual</button><button data-v="track">On track</button><button data-v="avatar">Above picture</button></div>
+          </div>
+          <div class="ctl" data-show="capPos=manual"><span>Snap to grid</span><label class="switch"><input type="checkbox" data-k="capSnapGrid"><span></span></label></div>
+          <div class="ctl" data-show="capPos=avatar"><span>Wrap to picture width</span><label class="switch"><input type="checkbox" data-k="capWrapAvatar"><span></span></label></div>
+          <div class="ctl"><span>Align</span>
+            <div class="seg" data-k="capAlign"><button data-v="left">Left</button><button data-v="center">Center</button><button data-v="right">Right</button></div>
+          </div>
+          <div class="ctl"><span>Max width</span><div class="ns"><input type="range" data-k="capMaxW" min="0.25" max="0.95" step="0.01" data-pct><input type="number" data-k="capMaxW" min="25" max="95" step="1" data-pct></div></div>
+          <p class="note">In Manual mode, drag captions directly on the video. Hold Alt while dragging to bypass grid snapping.</p>
+        </div>
+
+        <div class="section">
+          <h3>Font &amp; Text</h3>
+          <div class="ctl"><span>Font</span>
+            <div style="display:flex;align-items:center;gap:6px">
+              <button id="capFontBtn" class="fontbtn" aria-haspopup="listbox" aria-expanded="false"></button>
+              <select id="capFontSel" data-k="capFont" aria-label="Caption font" hidden></select>
+            </div>
+          </div>
+          <div class="ctl"><span>Size</span><div class="ns"><input type="range" data-k="capSize" min="18" max="160" step="1"><input type="number" data-k="capSize" min="18" max="160" step="1"></div></div>
+          <div class="ctl"><span>Weight</span>
+            <div class="seg" data-k="capWeight"><button data-v="400">Reg</button><button data-v="600">Semi</button><button data-v="700">Bold</button><button data-v="800">Black</button></div>
+          </div>
+          <div class="ctl"><span>Italic</span><label class="switch"><input type="checkbox" data-k="capItalic"><span></span></label></div>
+          <div class="ctl"><span>All caps</span><label class="switch"><input type="checkbox" data-k="capUpper"><span></span></label></div>
+          <div class="ctl"><span>Text color</span><button class="swatch" data-color="capColor"><i></i></button></div>
+          <div class="ctl"><span>Letter spacing</span><div class="ns"><input type="range" data-k="capTracking" min="-4" max="20" step="0.5"><input type="number" data-k="capTracking" min="-4" max="20" step="0.5"></div></div>
+          <div class="ctl"><span>Line spacing</span><div class="ns"><input type="range" data-k="capLineH" min="0.9" max="1.8" step="0.05"><input type="number" data-k="capLineH" min="0.9" max="1.8" step="0.05"></div></div>
+        </div>
+
+        <div class="section">
+          <h3>Effects</h3>
+          <div class="ctl"><span>Outline</span><div class="ns"><input type="range" data-k="capStroke" min="0" max="16" step="0.5"><input type="number" data-k="capStroke" min="0" max="16" step="0.5"></div></div>
+          <div class="ctl" data-show="capStroke=!0"><span>Outline color</span><button class="swatch" data-color="capStrokeColor"><i></i></button></div>
+          <div class="ctl"><span>Drop shadow</span><div class="ns"><input type="range" data-k="capShadow" min="0" max="1" step="0.05" data-pct><input type="number" data-k="capShadow" min="0" max="100" step="5" data-pct></div></div>
+          <div class="ctl"><span>Glow</span><div class="ns"><input type="range" data-k="capGlow" min="0" max="1" step="0.05" data-pct><input type="number" data-k="capGlow" min="0" max="100" step="5" data-pct></div></div>
+          <div class="ctl" data-show="capGlow=!0"><span>Glow color</span><button class="swatch" data-color="capGlowColor"><i></i></button></div>
+          <div class="ctl"><span>Background box</span><label class="switch"><input type="checkbox" data-k="capBox"><span></span></label></div>
+          <div data-show="capBox=true">
+            <div class="ctl"><span>Box color</span><button class="swatch" data-color="capBoxColor"><i></i></button></div>
+            <div class="ctl"><span>Box opacity</span><div class="ns"><input type="range" data-k="capBoxAlpha" min="0.1" max="1" step="0.05" data-pct><input type="number" data-k="capBoxAlpha" min="10" max="100" step="5" data-pct></div></div>
+            <div class="ctl"><span>Box rounding</span><div class="ns"><input type="range" data-k="capBoxRadius" min="0" max="40" step="1"><input type="number" data-k="capBoxRadius" min="0" max="40" step="1"></div></div>
+            <div class="ctl"><span>Box padding</span><div class="ns"><input type="range" data-k="capBoxPad" min="4" max="48" step="1"><input type="number" data-k="capBoxPad" min="4" max="48" step="1"></div></div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>Animation</h3>
+          <div class="ctl"><span>In</span>
+            <select data-k="capAnimIn" aria-label="In animation">
+              <option value="none">None</option><option value="fade">Fade</option><option value="pop">Pop</option><option value="slideUp">Slide up</option><option value="slideDown">Slide down</option><option value="wipe">Wipe</option>
+            </select>
+          </div>
+          <div class="ctl"><span>Out</span>
+            <select data-k="capAnimOut" aria-label="Out animation">
+              <option value="none">None</option><option value="fade">Fade</option><option value="pop">Pop</option><option value="slideUp">Slide up</option><option value="slideDown">Slide down</option><option value="wipe">Wipe</option>
+            </select>
+          </div>
+          <div class="ctl"><span>Speed (s)</span><div class="ns"><input type="range" data-k="capAnimDur" min="0.05" max="1" step="0.01"><input type="number" data-k="capAnimDur" min="0.05" max="1" step="0.01"></div></div>
+        </div>
+
+        <button id="btnResetCaps" class="ghost" style="width:100%">Reset captions to default</button>
+        <p class="note">Copy and paste a caption on the timeline with Ctrl+C and Ctrl+V. Its own settings come along.</p>
       </div>
     </aside>
 
@@ -326,11 +469,30 @@ button.big{width:100%;padding:12px;font-size:14px;margin-top:12px}
         <div class="drop-hint" id="dropHint">Drop on a track, or below the tracks for a new one</div>
         <div class="restoring" id="restoring" hidden>Loading your tracks…</div>
       </div>
+      <div class="cap-tl" id="capTlWrap" hidden>
+        <div class="cap-tl-head">
+          <b>Captions</b>
+          <button id="btnTlAdd">+ Add</button>
+          <button id="btnTlSplit" title="Split selected caption at playhead">Split</button>
+          <button id="btnTlDel" class="danger" title="Delete selected caption">Delete</button>
+          <span class="fill"></span>
+          <div class="zoom" title="Caption timeline zoom">
+            <button id="tlZoomOut" aria-label="Zoom the caption timeline out">−</button>
+            <button id="tlZoomVal" class="zval" title="Caption timeline back to 100%">100%</button>
+            <button id="tlZoomIn" aria-label="Zoom the caption timeline in">+</button>
+          </div>
+          <button id="btnTlClose" class="ghost icon" aria-label="Hide caption timeline" title="Hide timeline">✕</button>
+        </div>
+        <canvas id="capTimeline"></canvas>
+      </div>
       <div class="bar">
         <button id="btnPlay" class="play" title="Play / pause (Space)">&#9654;</button>
+        <button id="btnMute" class="mute-btn ghost" title="Mute / unmute audio preview" aria-label="Mute / unmute"></button>
+        <div class="vol" title="Preview volume"><input type="range" id="vol" min="0" max="100" step="1" value="100" aria-label="Preview volume"><span id="volVal">100%</span></div>
         <div class="time" id="timeLabel">00:00.0</div>
         <input type="range" id="scrub" min="0" max="1" step="0.01" value="0" aria-label="Position in the song">
         <div class="time dim" id="durLabel">00:00.0</div>
+        <button id="btnCapTl" title="Show or hide the caption timeline editor">Captions</button>
         <div class="zoom" title="Zoom (Ctrl + mouse wheel)">
           <button id="zoomOut" aria-label="Zoom out">−</button>
           <button id="zoomVal" class="zval" title="Back to 100%">100%</button>
@@ -393,6 +555,25 @@ button.big{width:100%;padding:12px;font-size:14px;margin-top:12px}
   </div>
 </div>
 
+<div class="modal" id="importModal" hidden>
+  <div class="dialog small" role="dialog" aria-labelledby="importTitle">
+    <div class="dialog-head"><h2 id="importTitle">Import or export settings</h2><button class="ghost icon" id="btnImportClose" aria-label="Close">✕</button></div>
+    <p>Tick what to save, then write a settings file you can bring back here or on another computer.</p>
+    <div class="import-parts" id="importParts">
+      <div class="ctl"><span>Style: background, clips and colours</span><label class="switch"><input type="checkbox" data-part="style" checked><span></span></label></div>
+      <div class="ctl"><span>Profile pictures</span><label class="switch"><input type="checkbox" data-part="people" checked><span></span></label></div>
+      <div class="ctl"><span>Captions: style and cues</span><label class="switch"><input type="checkbox" data-part="captions" checked><span></span></label></div>
+      <div class="ctl"><span>Export settings</span><label class="switch"><input type="checkbox" data-part="export" checked><span></span></label></div>
+    </div>
+    <button id="btnImportSave" class="primary big">Export settings file</button>
+    <div class="import-parts">
+      <p class="note">Brings back a file made here. Audio, pictures and videos are never in it, so imported pictures show as initials.</p>
+      <div class="row"><button id="btnImportPick" class="fill">Import a settings file…</button><button id="btnImportGo" class="ghost" disabled>Import</button></div>
+      <div class="note" id="importName">No file chosen yet.</div>
+    </div>
+  </div>
+</div>
+
 <div class="modal" id="confirmModal" hidden>
   <div class="dialog small" role="alertdialog" aria-labelledby="confirmTitle">
     <div class="dialog-head"><h2 id="confirmTitle"></h2></div>
@@ -405,21 +586,67 @@ button.big{width:100%;padding:12px;font-size:14px;margin-top:12px}
 <input type="file" id="fileAudio" accept="audio/*,.wav,.mp3,.m4a,.aac,.ogg,.flac" multiple hidden>
 <input type="file" id="fileMedia" accept="image/*,video/*" hidden>
 <input type="file" id="fileAvatar" accept="image/*" hidden>
+<input type="file" id="fileSettings" accept="application/json,.json" hidden>
 <div id="toast"></div>
 
 <script>
 'use strict';
 /* =====================================================================
    ReLab: turn your song's tracks into a multitrack-editor style video.
-   Everything runs locally in the browser and no sound is played.
-   MP4/WebM encoding and exact video-frame decoding use WebCodecs via
-   Mediabunny (loaded on demand from jsDelivr).
+   Everything runs locally in the browser with Web Audio preview and
+   MP4/WebM encoding + video-frame decoding via Mediabunny (jsDelivr).
    ===================================================================== */
 
 const BPS = 500;                       // waveform bins per second of audio
 const BASE_PPS = 220;                  // timeline pixels per second at 100% zoom
 const MB_URL = 'https://cdn.jsdelivr.net/npm/mediabunny@1.65.2/dist/bundles/mediabunny.min.mjs';
 const FONT = 'Inter, system-ui, -apple-system, "Segoe UI", sans-serif';
+const CAP_FONTS = [
+  { cat: 'Display & Bold', items: [
+    ['Bebas Neue', '400'], ['Anton', '400'], ['Archivo Black', '400'], ['Bangers', '400'],
+    ['Bungee', '400'], ['Righteous', '400'], ['Titan One', '400'], ['Lilita One', '400'], ['Black Ops One', '400'],
+    ['Alfa Slab One', '400'], ['Rye', '400'], ['Monoton', '400'], ['Orbitron', '400;600;700;900'],
+    ['Staatliches', '400'], ['Press Start 2P', '400'],
+  ]},
+  { cat: 'Serif', items: [
+    ['Playfair Display', '400;600;700;800'], ['Abril Fatface', '400'], ['DM Serif Display', '400'],
+    ['Merriweather', '400;700'], ['Lora', '400;600;700'], ['Cormorant Garamond', '400;600;700'],
+    ['Cinzel', '400;600;700'],
+  ]},
+  { cat: 'Handwriting & Script', items: [
+    ['Caveat', '400;600;700'], ['Pacifico', '400'], ['Great Vibes', '400'], ['Lobster', '400'],
+    ['Permanent Marker', '400'], ['Dancing Script', '400;600;700'], ['Shadows Into Light', '400'],
+  ]},
+  { cat: 'Clean sans', items: [
+    ['Inter', '400;500;600;700;800'], ['Montserrat', '400;600;700;800'], ['Poppins', '400;600;700;800'],
+    ['Oswald', '400;600;700'], ['Barlow Condensed', '400;600;700'], ['Syne', '400;600;700;800'],
+  ]},
+  { cat: 'Rounded', items: [
+    ['Fredoka', '400;600;700'], ['Nunito', '400;600;700;800'], ['Comfortaa', '400;600;700'],
+    ['Varela Round', '400'],
+  ]},
+  { cat: 'Monospace', items: [
+    ['JetBrains Mono', '400;600;700;800'], ['Space Mono', '400;700'], ['VT323', '400'],
+  ]},
+];
+const CAP_FONT_MAP = new Map(CAP_FONTS.flatMap(g => g.items));
+const loadedFonts = new Set(['Inter']);
+function loadCapFont(name) {
+  if (!name || loadedFonts.has(name)) return Promise.resolve();
+  const w = CAP_FONT_MAP.get(name);
+  if (!w) return Promise.resolve();
+  loadedFonts.add(name);
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(name).replace(/%20/g, '+')}:wght@${w}&display=swap`;
+  document.head.appendChild(link);
+  return Promise.race([
+    new Promise(res => { link.onload = res; link.onerror = res; }),
+    new Promise(res => setTimeout(res, 2500)),
+  ]).then(() => document.fonts ? Promise.race([document.fonts.load(`700 40px "${name}"`), new Promise(r => setTimeout(r, 1500))]) : null)
+    .then(() => { if (typeof markDirty === 'function') markDirty(); })
+    .catch(() => { });
+}
 const HEADER_W = 150, RULER_H = 64, TOP_PAD = 6, MIN_H = 40, MAX_H = 600, ZMIN = 10, ZMAX = 1000;
 const $ = (s, r = document) => r.querySelector(s);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -488,10 +715,16 @@ const DEFAULT_LOOK = {
   fill: 'color', clipColor: '#b0899f', clipColor2: '#5e4a6e', fillMedia: null, fillTint: 0.25, fillTiming: DEFAULT_TIMING,
   radius: 14, trackGap: 6, trackHeight: 150,
   waveColor: '#ffffff', waveSize: 1,
-  bgMode: 'color', bgColor: '#000000', bgMedia: null, bgDim: 0.45, bgTiming: DEFAULT_TIMING,
+  bgMode: 'color', bgColor: '#000000', bgColor2: '#1a1220', bgMedia: null, bgDim: 0.45, bgTiming: DEFAULT_TIMING,
   panelColor: '#0d0b0c', textColor: '#ffffff', playheadColor: '#ffffff',
   ruler: 'bars', showTimer: true, showNames: false, showPlayhead: true, zoomPct: 100,
-  avatars: true, avatarSize: 0.8, avatarDim: 0.65, avatarRing: 0, avatarRingColor: '#ffffff', avatarGroup: 'each',
+  avatars: true, avatarPos: 'left', avatarSize: 0.8, avatarOpacity: 1, avatarDim: 0.65, avatarRing: 0, avatarRingColor: '#ffffff', avatarCols: 0, avatarY: 1, avatarName: 'off', avatarNameColor: '#ffffff', avatarGroup: 'each',
+  capPos: 'manual', capSnapGrid: true, capWrapAvatar: false, capAlign: 'center', capMaxW: 0.78,
+  capFont: 'Inter', capSize: 54, capWeight: '700', capItalic: false, capUpper: false,
+  capColor: '#ffffff', capTracking: 0, capLineH: 1.2,
+  capStroke: 4, capStrokeColor: '#000000', capShadow: 0.5, capGlow: 0, capGlowColor: '#22d3ee',
+  capBox: false, capBoxColor: '#000000', capBoxAlpha: 0.65, capBoxRadius: 14, capBoxPad: 16,
+  capAnimIn: 'fade', capAnimOut: 'fade', capAnimDur: 0.2,
 };
 function normLook(s) {
   s = s || {};
@@ -501,28 +734,86 @@ function normLook(s) {
   l.fillTiming = Object.assign({}, DEFAULT_TIMING, l.fillTiming);
   l.bgTiming = Object.assign({}, DEFAULT_TIMING, l.bgTiming);
   if (!['color', 'gradient', 'media'].includes(l.fill)) l.fill = 'color';
-  if (!['color', 'media'].includes(l.bgMode)) l.bgMode = 'color';
+  if (!['color', 'gradient', 'media'].includes(l.bgMode)) l.bgMode = 'color';
+  if (!['left', 'bottom'].includes(l.avatarPos)) l.avatarPos = 'left';
+  if (!['off', 'above', 'below'].includes(l.avatarName)) l.avatarName = 'off';
   if (!['each', 'once'].includes(l.avatarGroup)) l.avatarGroup = 'each';
+  l.avatarOpacity = Number.isFinite(+l.avatarOpacity) ? clamp(+l.avatarOpacity, 0, 1) : 1;
+  l.avatarCols = Number.isFinite(+l.avatarCols) ? clamp(Math.round(+l.avatarCols), 0, 8) : 0;
+  l.avatarY = Number.isFinite(+l.avatarY) ? clamp(+l.avatarY, 0, 1) : 1;
+  if (!['manual', 'track', 'avatar'].includes(l.capPos)) l.capPos = 'manual';
+  l.capSnapGrid = l.capSnapGrid !== false;
+  l.capWrapAvatar = !!l.capWrapAvatar;
+  if (!['left', 'center', 'right'].includes(l.capAlign)) l.capAlign = 'center';
+  l.capMaxW = Number.isFinite(+l.capMaxW) ? clamp(+l.capMaxW, 0.25, 0.95) : 0.78;
+  if (!CAP_FONT_MAP.has(l.capFont)) l.capFont = 'Inter';
+  l.capSize = Number.isFinite(+l.capSize) ? clamp(Math.round(+l.capSize), 18, 160) : 54;
+  l.capWeight = ['400', '600', '700', '800'].includes(String(l.capWeight)) ? String(l.capWeight) : '700';
+  l.capItalic = !!l.capItalic;
+  l.capUpper = !!l.capUpper;
+  l.capTracking = Number.isFinite(+l.capTracking) ? clamp(+l.capTracking, -4, 20) : 0;
+  l.capLineH = Number.isFinite(+l.capLineH) ? clamp(+l.capLineH, 0.9, 1.8) : 1.2;
+  l.capStroke = Number.isFinite(+l.capStroke) ? clamp(+l.capStroke, 0, 16) : 4;
+  l.capShadow = Number.isFinite(+l.capShadow) ? clamp(+l.capShadow, 0, 1) : 0.5;
+  l.capGlow = Number.isFinite(+l.capGlow) ? clamp(+l.capGlow, 0, 1) : 0;
+  l.capBox = !!l.capBox;
+  l.capBoxAlpha = Number.isFinite(+l.capBoxAlpha) ? clamp(+l.capBoxAlpha, 0.1, 1) : 0.65;
+  l.capBoxRadius = Number.isFinite(+l.capBoxRadius) ? clamp(+l.capBoxRadius, 0, 40) : 14;
+  l.capBoxPad = Number.isFinite(+l.capBoxPad) ? clamp(+l.capBoxPad, 4, 48) : 16;
+  const anims = ['none', 'fade', 'pop', 'slideUp', 'slideDown', 'wipe'];
+  if (!anims.includes(l.capAnimIn)) l.capAnimIn = 'fade';
+  if (!anims.includes(l.capAnimOut)) l.capAnimOut = 'fade';
+  l.capAnimDur = Number.isFinite(+l.capAnimDur) ? clamp(+l.capAnimDur, 0.05, 1) : 0.2;
   return l;
 }
 let look = normLook(LS.get('relab.look', null));
-const blankProject = () => ({ tracks: [], bpm: 120, sources: {}, people: [] });
-const normProject = p => { p = Object.assign(blankProject(), p || {}); if (!Array.isArray(p.people)) p.people = []; return p; };
+const CAP_KEYS = Object.keys(DEFAULT_LOOK).filter(k => k.startsWith('cap'));
+const blankProject = () => ({ tracks: [], bpm: 120, sources: {}, people: [], captions: [] });
+const normProject = p => {
+  p = Object.assign(blankProject(), p || {});
+  if (!Array.isArray(p.people)) p.people = [];
+  if (!Array.isArray(p.captions)) p.captions = [];
+  p.captions = p.captions.map(c => {
+    const start = Math.max(0, Number.isFinite(+c.start) ? +c.start : 0);
+    const end = Math.max(start + 0.1, Number.isFinite(+c.end) ? +c.end : start + 2.5);
+    const o = {};
+    if (c.o && typeof c.o === 'object') for (const k of CAP_KEYS) if (k in c.o) o[k] = c.o[k];
+    return {
+      id: c.id || uid(),
+      text: String(c.text != null ? c.text : ''),
+      start, end,
+      x: Number.isFinite(+c.x) ? clamp(+c.x, 0.02, 0.98) : 0.5,
+      y: Number.isFinite(+c.y) ? clamp(+c.y, 0.05, 0.95) : 0.82,
+      trackId: c.trackId || null,
+      o,
+    };
+  });
+  return p;
+};
 let project = normProject(LS.get('relab.project', null));
-let sel = { track: null, clip: null };
+let sel = { track: null, clip: null, cap: null };
 const DEFAULT_EXPORT = { shape: 'landscape', res: '1080', w: 1920, h: 1080, fps: 30, quality: 'high', mbps: 16, format: 'mp4_h264', bg: 'normal', encoder: 'auto', name: '' };
 let exportCfg = Object.assign({}, DEFAULT_EXPORT, LS.get('relab.export2', {}), { whole: true, start: 0, end: 0 });
 let viewMode = LS.get('relab.view', 'video');
 let scrollY = 0;
+let tlScrollT = 0, tlZoom = clamp(+LS.get('relab.tlZoom', 100) || 100, 20, 800);
+let capScope = LS.get('relab.capScope', 'all') === 'one' ? 'one' : 'all';
+let capClipboard = null;
 const sources = new Map();   // id -> {id,name,peak,max,duration}
 const media = new Map();     // id -> {id,kind,name,blob,url,el,duration,w,h}
 
 const findTrack = id => project.tracks.find(t => t.id === id) || null;
+const findCap = id => project.captions.find(c => c.id === id) || null;
 function findClip(id) {
   for (const tr of project.tracks) { const i = tr.clips.findIndex(c => c.id === id); if (i >= 0) return { track: tr, clip: tr.clips[i], index: i }; }
   return null;
 }
-function songEnd() { let e = 0; for (const tr of project.tracks) if (!tr.hidden) for (const c of tr.clips) e = Math.max(e, c.start + c.len); return Math.max(1, e); }
+function songEnd() {
+  let e = 0;
+  for (const tr of project.tracks) if (!tr.hidden) for (const c of tr.clips) e = Math.max(e, c.start + c.len);
+  for (const c of project.captions) e = Math.max(e, c.end);
+  return Math.max(1, e);
+}
 function exportRange() {
   const end = songEnd();
   if (exportCfg.whole) return [0, end];
@@ -551,7 +842,7 @@ let saveTimer = null;
 function saveSoon() { clearTimeout(saveTimer); saveTimer = setTimeout(() => { LS.set('relab.look', look); LS.set('relab.project', project); }, 300); }
 
 /* =====================================================================
-   Audio → waveform (audio is only read for its shape; nothing is played)
+   Audio → waveform + playback + export mix
    ===================================================================== */
 function computePeaks(buf) {
   const sr = buf.sampleRate, n = buf.length, nch = buf.numberOfChannels, chans = [];
@@ -568,8 +859,20 @@ function computePeaks(buf) {
   return { peak, max: max || 1, duration: n / sr };
 }
 async function decodeFile(f) {
-  const ctx = new OfflineAudioContext(1, 1, 44100);
+  const ctx = new OfflineAudioContext(2, 1, 48000);
   return ctx.decodeAudioData(await f.arrayBuffer());
+}
+const audioDecoding = new Map();
+async function ensureAudioBuf(id) {
+  const src = sources.get(id);
+  if (!src) return null;
+  if (src.buf) return src.buf;
+  if (!src.blob) return null;
+  if (audioDecoding.has(id)) return audioDecoding.get(id);
+  const p = decodeFile(src.blob).then(buf => { src.buf = buf; audioDecoding.delete(id); return buf; })
+    .catch(err => { console.warn('Audio decode failed', err); audioDecoding.delete(id); return null; });
+  audioDecoding.set(id, p);
+  return p;
 }
 function arrMax(a) { let m = 0; for (let i = 0; i < a.length; i++) if (a[i] > m) m = a[i]; return m || 1; }
 
@@ -665,11 +968,12 @@ async function addAudio(files, tr) {
   for (const f of good) {
     toast(`Reading ${f.name}…`, false, 60000);
     try {
-      const pk = computePeaks(await decodeFile(f));
+      const audioBuf = await decodeFile(f);
+      const pk = computePeaks(audioBuf);
       const id = uid(), name = stripExt(f.name);
-      sources.set(id, Object.assign({ id, name }, pk));
+      sources.set(id, Object.assign({ id, name, blob: f, buf: audioBuf }, pk));
       project.sources[id] = { name };
-      DB.put('audio', id, Object.assign({ name }, pk)).catch(() => toast('Browser storage is full, so this track won\'t be remembered after a reload.', true));
+      DB.put('audio', id, Object.assign({ name, blob: f }, pk)).catch(() => toast('Browser storage is full, so this track won\'t be remembered after a reload.', true));
       let target = tr && project.tracks.includes(tr) ? tr : null;
       if (!target) { target = newTrack(name); project.tracks.push(target); }
       if (!target.clips.length && (isDefaultName(target.name) || target.name === name)) {
@@ -684,7 +988,7 @@ async function addAudio(files, tr) {
       await new Promise(r => setTimeout(r, 1600));
     }
   }
-  if (lastTrack) sel = { track: lastTrack.id, clip: null };
+  if (lastTrack) sel = { track: lastTrack.id, clip: null, cap: sel.cap };
   afterChange();
   if (added) toast(`Added ${added} audio file${added > 1 ? 's' : ''}`);
 }
@@ -692,7 +996,7 @@ function addTrack() {
   pushUndo();
   const tr = newTrack();
   project.tracks.push(tr);
-  sel = { track: tr.id, clip: null };
+  sel = { track: tr.id, clip: null, cap: sel.cap };
   showTab('tracks');
   afterChange();
   requestAnimationFrame(() => { const c = $(`.tcard[data-id="${tr.id}"]`); if (c) c.scrollIntoView({ block: 'nearest' }); });
@@ -702,7 +1006,7 @@ function duplicateTrack(tr) {
   const copy = JSON.parse(JSON.stringify(tr));
   copy.id = uid(); copy.name = tr.name + ' copy'; copy.clips.forEach(c => { c.id = uid(); });
   project.tracks.splice(project.tracks.indexOf(tr) + 1, 0, copy);
-  sel = { track: copy.id, clip: null };
+  sel = { track: copy.id, clip: null, cap: sel.cap };
   afterChange();
 }
 function loadSample() {
@@ -887,13 +1191,13 @@ function getLayout(W, H, lk, t) {
   const maxScroll = Math.max(0, contentH - lanesH), sy = clamp(scrollY, 0, maxScroll);
   rows.forEach(r => { r.y = lanesY + TOP_PAD + r.y0 - sy; });
   const pps = BASE_PPS * lk.zoomPct / 100;
-  const scroll = Math.max(0, t * pps - 0.42 * lanesW);   // the camera follows the playhead
+  const scroll = Math.max(0, t * pps - 0.42 * lanesW);   // the view keeps the playhead where it always sat
   return {
     scale, lw, lh, rulerH, lanesX, lanesY, lanesW, lanesH, rows, gap, pps, scroll, maxScroll, sy, contentH,
     tToX: tt => lanesX + tt * pps - scroll, xToT: x => (x - lanesX + scroll) / pps,
   };
 }
-
+const maxScrollT = (pps, lanesW) => Math.max(0, songEnd() + 1 - lanesW / pps);
 function rrTo(p, x, y, w, h, r) {
   r = Math.max(0, Math.min(r, w / 2, h / 2));
   if (!r) { p.rect(x, y, w, h); return; }
@@ -910,7 +1214,7 @@ function drawCover(ctx, img, x, y, w, h) {
   ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
 }
 
-/* opt: { editor, frames:{bg,fill}, bg:'normal'|'green'|'transparent', selTrack, selClip, … } */
+/* opt: { editor, frames:{bg,fill}, bg:'normal'|'green'|'transparent', selTrack, selClip, selCap, capSnap, … } */
 function render(ctx, W, H, t, opt = {}) {
   const lk = look, L = getLayout(W, H, lk, t), fr = opt.frames || {};
   ctx.save();
@@ -919,18 +1223,27 @@ function render(ctx, W, H, t, opt = {}) {
   if (opt.bg === 'transparent') ctx.clearRect(0, 0, L.lw, L.lh);
   else if (opt.bg === 'green') { ctx.fillStyle = '#00ff00'; ctx.fillRect(0, 0, L.lw, L.lh); }
   else {
-    ctx.fillStyle = lk.bgColor; ctx.fillRect(0, 0, L.lw, L.lh);
+    if (lk.bgMode === 'gradient') {
+      const g = ctx.createLinearGradient(0, 0, 0, L.lh);
+      g.addColorStop(0, lk.bgColor); g.addColorStop(1, lk.bgColor2);
+      ctx.fillStyle = g;
+    } else ctx.fillStyle = lk.bgColor;
+    ctx.fillRect(0, 0, L.lw, L.lh);
     if (lk.bgMode === 'media') {
       const d = fr.bg || slotDrawable('bg');
       if (d) { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, L.lw, L.lh); drawCover(ctx, d, 0, 0, L.lw, L.lh); ctx.fillStyle = rgba('#000000', lk.bgDim); ctx.fillRect(0, 0, L.lw, L.lh); }
     }
   }
   drawClips(ctx, L, lk, fr.fill || (lk.fill === 'media' ? slotDrawable('fill') : null), opt);
-  if (lk.avatars) drawAvatars(ctx, L, lk, t);
-  drawHeaders(ctx, L, lk, opt);
   if (L.rulerH) drawRuler(ctx, L, lk, t);
   else if (lk.showTimer) drawTimer(ctx, lk, t, 14, 30, true);
   if (lk.showPlayhead) drawPlayhead(ctx, L, lk, t);
+  // pictures and captions sit above the playhead but never cover the track sidebar, which is drawn last
+  if (!opt.hideDecor) {
+    if (lk.avatars) drawAvatars(ctx, L, lk, t);
+    drawCaptions(ctx, L, lk, t, opt);
+  }
+  drawHeaders(ctx, L, lk, opt);
   if (opt.editor) drawEditorExtras(ctx, L, opt, t);
   ctx.restore();
   return L;
@@ -1031,8 +1344,32 @@ function drawWave(ctx, L, lk, v) {
   ctx.fillStyle = v.wave; ctx.fill(path);
 }
 
-/* profile pictures at the left of the tracks; dimmed while their track is quiet */
-function drawAvatars(ctx, L, lk, t) {
+function drawAvatarCircle(ctx, g, lk, cx, cy, base, lit) {
+  const d = base * (0.97 + 0.03 * lit), rad = d / 2;
+  const img = avatarURL(g.p) ? media.get(g.p.pic).el : null;
+  ctx.save();
+  ctx.globalAlpha = lk.avatarOpacity;
+  ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.closePath();
+  ctx.save(); ctx.clip();
+  if (img) drawCover(ctx, img, cx - rad, cy - rad, d, d);
+  else {
+    const col = g.rows[0].track.color || lk.clipColor;
+    ctx.fillStyle = shade(col, -0.35); ctx.fillRect(cx - rad, cy - rad, d, d);
+    ctx.fillStyle = '#ffffff'; ctx.font = `700 ${d * 0.36}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(initials(g.p.name), cx, cy + d * 0.02);
+  }
+  const dim = lk.avatarDim * (1 - lit);
+  if (dim > 0.002) { ctx.fillStyle = `rgba(0,0,0,${dim})`; ctx.fillRect(cx - rad, cy - rad, d, d); }
+  ctx.restore();
+  if (lk.avatarRing > 0) {
+    ctx.globalAlpha = lk.avatarOpacity * (1 - dim * 0.8);
+    ctx.lineWidth = lk.avatarRing; ctx.strokeStyle = lk.avatarRingColor;
+    ctx.beginPath(); ctx.arc(cx, cy, rad - lk.avatarRing / 2, 0, Math.PI * 2); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function avatarLayout(L, lk) {
   const groups = [];
   L.rows.forEach((r, i) => {
     const p = findPerson(r.track.person);
@@ -1042,39 +1379,79 @@ function drawAvatars(ctx, L, lk, t) {
     if (lk.avatarGroup === 'once' && g && g.p === p && g.last === i - 1) { g.rows.push(r); g.last = i; }
     else groups.push({ p, rows: [r], last: i });
   });
-  if (!groups.length) return;
-  ctx.save();
-  ctx.beginPath(); ctx.rect(L.lanesX, L.lanesY, L.lanesW, L.lanesH); ctx.clip();
-  for (const g of groups) {
-    const first = g.rows[0], end = g.rows[g.rows.length - 1], top = first.y, bot = end.y + end.h;
-    if (bot < L.lanesY || top > L.lanesY + L.lanesH) continue;
-    const hMax = Math.max(...g.rows.map(r => r.h));
-    const base = Math.min(bot - top, hMax * 1.5) * lk.avatarSize;
+  const items = [], byTrack = new Map();
+  if (!groups.length) return { items, byTrack };
+  if (lk.avatarPos === 'bottom') {
+    const n = groups.length, cols = lk.avatarCols > 0 ? Math.min(lk.avatarCols, n) : n, rowsCount = Math.ceil(n / cols);
+    const padX = 36, padY = 36, slotW = (L.lw - padX * 2) / cols;
+    const base = Math.min(360 * lk.avatarSize, slotW * 0.9);
+    const fs = lk.avatarName !== 'off' ? clamp(base * 0.16, 16, 42) : 0, nameGap = fs ? fs * 0.9 : 0;
+    const extraTop = lk.avatarName === 'above' ? nameGap + fs * 0.45 : 0;
+    const extraBot = lk.avatarName === 'below' ? nameGap + fs * 0.45 : 0;
+    const stepX = base + Math.min(slotW - base, base * 0.45);
+    const stepY = base + Math.max(base * 0.22, fs ? nameGap + fs * 1.1 : 0);
+    const totalH = extraTop + (rowsCount - 1) * stepY + base + extraBot;
+    const minTop = L.lanesY + padY, maxTop = Math.max(minTop, L.lh - padY - totalH);
+    const topY = minTop + (maxTop - minTop) * lk.avatarY;
+    groups.forEach((g, i) => {
+      const r = Math.floor(i / cols), c = i % cols, inRow = r === rowsCount - 1 ? n - r * cols : cols;
+      const startX = L.lw / 2 - ((inRow - 1) * stepX) / 2;
+      const cx = startX + c * stepX, cy = topY + extraTop + base / 2 + r * stepY;
+      const item = { g, cx, cy, base, fs, nameGap, stepX, extraTop };
+      items.push(item);
+      g.rows.forEach(row => byTrack.set(row.track.id, item));
+    });
+  } else {
+    for (const g of groups) {
+      const first = g.rows[0], end = g.rows[g.rows.length - 1], top = first.y, bot = end.y + end.h;
+      const hMax = Math.max(...g.rows.map(r => r.h));
+      const base = Math.min(bot - top, hMax * 1.5) * Math.min(lk.avatarSize, 1);
+      const cx = L.lanesX + base * 0.12 + base / 2, cy = (top + bot) / 2;
+      const item = { g, cx, cy, base, top, bot, extraTop: 0 };
+      items.push(item);
+      g.rows.forEach(row => byTrack.set(row.track.id, item));
+    }
+  }
+  return { items, byTrack };
+}
+
+/* profile pictures at the left of the tracks or along the bottom; dimmed while their track is quiet */
+function drawAvatars(ctx, L, lk, t) {
+  if (lk.avatarOpacity <= 0) return;
+  const { items } = avatarLayout(L, lk);
+  if (!items.length) return;
+  const activity = g => {
     let lit = 0;
     for (const r of g.rows) lit = Math.max(lit, trackActivity(r.track, t));
-    lit = lit * lit * (3 - 2 * lit);
-    const d = base * (0.97 + 0.03 * lit), rad = d / 2;
-    const cx = L.lanesX + base * 0.12 + base / 2, cy = (top + bot) / 2;
-    const img = avatarURL(g.p) ? media.get(g.p.pic).el : null;
-    ctx.save();
-    ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.closePath();
-    ctx.save(); ctx.clip();
-    if (img) drawCover(ctx, img, cx - rad, cy - rad, d, d);
-    else {
-      const col = first.track.color || lk.clipColor;
-      ctx.fillStyle = shade(col, -0.35); ctx.fillRect(cx - rad, cy - rad, d, d);
-      ctx.fillStyle = '#ffffff'; ctx.font = `700 ${d * 0.36}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(initials(g.p.name), cx, cy + d * 0.02);
+    return lit * lit * (3 - 2 * lit);
+  };
+  ctx.save();
+  if (lk.avatarPos === 'bottom') {
+    ctx.beginPath(); ctx.rect(L.lanesX, L.lanesY, L.lanesW, L.lanesH); ctx.clip();
+    for (const it of items) {
+      const { g, cx, cy, base, fs, nameGap, stepX } = it;
+      drawAvatarCircle(ctx, g, lk, cx, cy, base, activity(g));
+      if (fs) {
+        const label = fitText(ctx, g.p.name, stepX - 12);
+        if (label) {
+          const ny = lk.avatarName === 'above' ? cy - base / 2 - nameGap : cy + base / 2 + nameGap;
+          ctx.save();
+          ctx.globalAlpha = lk.avatarOpacity;
+          ctx.font = `700 ${fs}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.lineWidth = Math.max(2, fs * 0.16); ctx.strokeStyle = 'rgba(0,0,0,0.75)'; ctx.lineJoin = 'round';
+          ctx.strokeText(label, cx, ny);
+          ctx.fillStyle = lk.avatarNameColor;
+          ctx.fillText(label, cx, ny);
+          ctx.restore();
+        }
+      }
     }
-    const dim = lk.avatarDim * (1 - lit);
-    if (dim > 0.002) { ctx.fillStyle = `rgba(0,0,0,${dim})`; ctx.fillRect(cx - rad, cy - rad, d, d); }
-    ctx.restore();
-    if (lk.avatarRing > 0) {
-      ctx.globalAlpha = 1 - dim * 0.8;
-      ctx.lineWidth = lk.avatarRing; ctx.strokeStyle = lk.avatarRingColor;
-      ctx.beginPath(); ctx.arc(cx, cy, rad - lk.avatarRing / 2, 0, Math.PI * 2); ctx.stroke();
+  } else {
+    ctx.beginPath(); ctx.rect(L.lanesX, L.lanesY, L.lanesW, L.lanesH); ctx.clip();
+    for (const it of items) {
+      if (it.bot < L.lanesY || it.top > L.lanesY + L.lanesH) continue;
+      drawAvatarCircle(ctx, it.g, lk, it.cx, it.cy, it.base, activity(it.g));
     }
-    ctx.restore();
   }
   ctx.restore();
 }
@@ -1193,6 +1570,169 @@ function drawPlayhead(ctx, L, lk, t) {
   ctx.fillRect(x - 1.25, top, 2.5, L.lh - top);
 }
 
+let editorCapBoxes = [];
+function measureCapText(ctx, str, trk) {
+  if (!str) return 0;
+  if (!trk) return ctx.measureText(str).width;
+  const chars = [...str];
+  let w = 0;
+  for (let i = 0; i < chars.length; i++) w += ctx.measureText(chars[i]).width + (i < chars.length - 1 ? trk : 0);
+  return w;
+}
+function drawCapText(ctx, str, x, y, trk, stroke) {
+  if (!str) return;
+  if (!trk) { stroke ? ctx.strokeText(str, x, y) : ctx.fillText(str, x, y); return; }
+  const chars = [...str];
+  let cx = x;
+  ctx.save(); ctx.textAlign = 'left';
+  for (let i = 0; i < chars.length; i++) {
+    const ch = chars[i];
+    stroke ? ctx.strokeText(ch, cx, y) : ctx.fillText(ch, cx, y);
+    cx += ctx.measureText(ch).width + trk;
+  }
+  ctx.restore();
+}
+function wrapCapLines(ctx, text, maxW, trk) {
+  const paras = String(text || '').split(/\r?\n/), lines = [];
+  for (const para of paras) {
+    const words = para.split(/\s+/).filter(Boolean);
+    if (!words.length) { lines.push(''); continue; }
+    let line = words[0];
+    for (let i = 1; i < words.length; i++) {
+      const test = line + ' ' + words[i];
+      if (measureCapText(ctx, test, trk) <= maxW) line = test;
+      else { lines.push(line); line = words[i]; }
+    }
+    lines.push(line);
+  }
+  return lines;
+}
+function capAnimState(lk, c, t) {
+  const dur = Math.min(lk.capAnimDur, Math.max(0.01, (c.end - c.start) * 0.45));
+  const ease = p => 1 - Math.pow(1 - p, 3);
+  const easeBack = p => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); };
+  let alpha = 1, scale = 1, dy = 0, wipe = 1;
+  const tin = t - c.start, tout = c.end - t;
+  if (tin < dur && lk.capAnimIn !== 'none') {
+    const p = clamp(tin / dur, 0, 1), e = ease(p);
+    if (lk.capAnimIn === 'fade') alpha *= e;
+    else if (lk.capAnimIn === 'pop') { alpha *= clamp(p * 2.2, 0, 1); scale *= 0.72 + 0.28 * easeBack(p); }
+    else if (lk.capAnimIn === 'slideUp') { alpha *= e; dy += (1 - e) * 32; }
+    else if (lk.capAnimIn === 'slideDown') { alpha *= e; dy -= (1 - e) * 32; }
+    else if (lk.capAnimIn === 'wipe') wipe = Math.min(wipe, e);
+  }
+  if (tout < dur && lk.capAnimOut !== 'none') {
+    const p = clamp(tout / dur, 0, 1), e = ease(p);
+    if (lk.capAnimOut === 'fade') alpha *= e;
+    else if (lk.capAnimOut === 'pop') { alpha *= clamp(p * 2.2, 0, 1); scale *= 0.78 + 0.22 * e; }
+    else if (lk.capAnimOut === 'slideUp') { alpha *= e; dy -= (1 - e) * 32; }
+    else if (lk.capAnimOut === 'slideDown') { alpha *= e; dy += (1 - e) * 32; }
+    else if (lk.capAnimOut === 'wipe') wipe = Math.min(wipe, e);
+  }
+  return { alpha, scale, dy, wipe };
+}
+function drawCaptions(ctx, L, lk, t, opt = {}) {
+  if (opt.editor) editorCapBoxes = [];
+  if (!project.captions.length) return;
+  const active = project.captions.filter(c => t >= c.start && t <= c.end && (c.text.trim() || (opt.editor && opt.selCap === c.id)));
+  if (!active.length) return;
+  const av = (lk.capPos === 'track' || lk.capPos === 'avatar') ? avatarLayout(L, lk) : null;
+  ctx.save();
+  ctx.beginPath(); ctx.rect(L.lanesX, L.lanesY, L.lanesW, L.lanesH); ctx.clip();
+  for (const c of active) {
+    const st = Object.assign({}, lk, c.o);
+    const isGhost = !c.text.trim();
+    const raw = isGhost ? 'Caption text…' : (st.capUpper ? c.text.toUpperCase() : c.text);
+    ctx.save();
+    ctx.font = `${st.capItalic ? 'italic ' : ''}${st.capWeight} ${st.capSize}px "${st.capFont}", ${FONT}`;
+    let maxW = L.lw * st.capMaxW;
+    let trackRow = null, leftAnchorX = null, avItem = null;
+    if (st.capPos === 'track') {
+      trackRow = (c.trackId && L.rows.find(r => r.track.id === c.trackId)) || L.rows.find(r => r.track.type === 'vocal') || L.rows[0] || null;
+      const trAv = trackRow && lk.avatars && lk.avatarPos === 'left' ? av.byTrack.get(trackRow.track.id) : null;
+      leftAnchorX = trAv ? trAv.cx + trAv.base / 2 + 18 : L.lanesX + 22;
+      maxW = Math.min(maxW, Math.max(120, L.lw - leftAnchorX - 24));
+    } else if (st.capPos === 'avatar') {
+      // a caption often belongs to a track with no picture: use the nearest track that has one
+      const own = c.trackId ? findTrack(c.trackId) : null;
+      const tr = (own && own.person ? own : null) || project.tracks.find(x => !x.hidden && x.person) || own || project.tracks.find(x => !x.hidden);
+      avItem = tr && lk.avatars ? av.byTrack.get(tr.id) : null;
+      // picture width, but never so narrow that a line holds two letters
+      if (st.capWrapAvatar && avItem) maxW = Math.min(maxW, Math.max(avItem.base * 0.94, st.capSize * 3.5));
+    }
+    const lines = wrapCapLines(ctx, raw, maxW, st.capTracking);
+    const widths = lines.map(s => measureCapText(ctx, s, st.capTracking));
+    const textW = Math.max(40, ...widths), lhPx = st.capSize * st.capLineH, textH = Math.max(lhPx, lines.length * lhPx);
+    const pad = st.capBox ? st.capBoxPad : 10;
+    const bw = textW + pad * 2, bh = textH + pad * 2;
+    let cx = c.x * L.lw, cy = c.y * L.lh;
+    if (st.capPos === 'track') {
+      if (trackRow) {
+        cx = leftAnchorX + bw / 2;
+        cy = clamp(trackRow.y + trackRow.h / 2, L.lanesY + bh / 2 + 8, L.lh - bh / 2 - 8);
+      } else { cx = L.lw / 2; cy = L.lh * 0.82; }
+    } else if (st.capPos === 'avatar') {
+      if (avItem) {
+        cx = clamp(avItem.cx, bw / 2 + 12, L.lw - bw / 2 - 12);
+        cy = Math.max(L.lanesY + bh / 2 + 10, avItem.cy - avItem.base / 2 - (avItem.extraTop || 0) - 16 - bh / 2);
+      } else { cx = L.lw / 2; cy = L.lh * 0.78; }
+    }
+    if (opt.editor) editorCapBoxes.push({ c, x: cx - bw / 2, y: cy - bh / 2, w: bw, h: bh, cx, cy });
+    const anim = capAnimState(st, c, t);
+    ctx.translate(cx, cy + anim.dy);
+    ctx.scale(anim.scale, anim.scale);
+    ctx.globalAlpha = anim.alpha * (isGhost ? 0.45 : 1);
+    if (anim.wipe < 0.999) {
+      const xm = 40 + st.capStroke * 2;
+      ctx.beginPath(); ctx.rect(-bw / 2 - xm, -bh / 2 - xm, (bw + xm * 2) * anim.wipe, bh + xm * 2); ctx.clip();
+    }
+    if (st.capBox) {
+      ctx.fillStyle = rgba(st.capBoxColor, st.capBoxAlpha);
+      rr(ctx, -bw / 2, -bh / 2, bw, bh, st.capBoxRadius);
+      ctx.fill();
+    }
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+    ctx.lineJoin = 'round'; ctx.miterLimit = 2;
+    const align = st.capPos === 'track' ? 'left' : st.capAlign;
+    const startY = -textH / 2 + lhPx / 2;
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i], lw = widths[i], ly = startY + i * lhPx;
+      const lx = align === 'left' ? -textW / 2 : align === 'right' ? textW / 2 - lw : -lw / 2;
+      if (st.capGlow > 0) {
+        ctx.save();
+        ctx.shadowColor = st.capGlowColor;
+        ctx.shadowBlur = st.capSize * 0.48 * st.capGlow;
+        ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 0;
+        ctx.fillStyle = st.capColor;
+        drawCapText(ctx, line, lx, ly, st.capTracking, false);
+        if (st.capGlow > 0.35) drawCapText(ctx, line, lx, ly, st.capTracking, false);
+        ctx.restore();
+      }
+      ctx.save();
+      if (st.capShadow > 0) {
+        ctx.shadowColor = rgba('#000000', 0.85 * st.capShadow);
+        ctx.shadowBlur = st.capSize * 0.18 * st.capShadow;
+        ctx.shadowOffsetX = 0; ctx.shadowOffsetY = st.capSize * 0.06 * st.capShadow;
+      }
+      if (st.capStroke > 0) {
+        ctx.lineWidth = st.capStroke * 1.8;
+        ctx.strokeStyle = st.capStrokeColor;
+        drawCapText(ctx, line, lx, ly, st.capTracking, true);
+        ctx.restore();
+        ctx.fillStyle = st.capColor;
+        drawCapText(ctx, line, lx, ly, st.capTracking, false);
+      } else {
+        ctx.fillStyle = st.capColor;
+        drawCapText(ctx, line, lx, ly, st.capTracking, false);
+        ctx.restore();
+      }
+    }
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
 /* guides that only appear in the editor, never in the exported video */
 function drawEditorExtras(ctx, L, opt, t) {
   ctx.save();
@@ -1225,6 +1765,37 @@ function drawEditorExtras(ctx, L, opt, t) {
     }
   }
   ctx.restore();
+  if (opt.capSnap) {
+    ctx.save();
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([6, 6]);
+    ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+    for (let g = 0.25; g < 1; g += 0.25) {
+      ctx.beginPath(); ctx.moveTo(g * L.lw, 0); ctx.lineTo(g * L.lw, L.lh); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, g * L.lh); ctx.lineTo(L.lw, g * L.lh); ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    ctx.strokeStyle = 'rgba(34,211,238,0.85)';
+    if (opt.capSnap.x != null) { ctx.beginPath(); ctx.moveTo(opt.capSnap.x * L.lw, 0); ctx.lineTo(opt.capSnap.x * L.lw, L.lh); ctx.stroke(); }
+    if (opt.capSnap.y != null) { ctx.beginPath(); ctx.moveTo(0, opt.capSnap.y * L.lh); ctx.lineTo(L.lw, opt.capSnap.y * L.lh); ctx.stroke(); }
+    ctx.restore();
+  }
+  if (opt.selCap) {
+    const box = editorCapBoxes.find(b => b.c.id === opt.selCap);
+    if (box) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = 2; ctx.setLineDash([6, 4]);
+      rr(ctx, box.x - 4, box.y - 4, box.w + 8, box.h + 8, 8); ctx.stroke();
+      ctx.setLineDash([]);
+      if (look.capPos === 'manual') {
+        ctx.fillStyle = '#ffffff';
+        for (const [hx, hy] of [[box.x - 4, box.y - 4], [box.x + box.w + 4, box.y - 4], [box.x - 4, box.y + box.h + 4], [box.x + box.w + 4, box.y + box.h + 4]]) {
+          ctx.fillRect(hx - 4, hy - 4, 8, 8);
+        }
+      }
+      ctx.restore();
+    }
+  }
   if (!look.showPlayhead) {     // keep a faint guide so you can still find and grab it
     const x = L.tToX(t);
     ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fillRect(x - 1, L.lanesY, 2, L.lanesH);
@@ -1236,21 +1807,98 @@ function drawEditorExtras(ctx, L, opt, t) {
 }
 
 /* =====================================================================
-   Playback (silent clock: ReLab never plays sound)
+   Playback (Web Audio preview + synced clock)
    ===================================================================== */
 let playing = false, playStartT = 0, playStartWall = 0, curT = 0;
+let audioCtx = null, masterGain = null, activeAudioNodes = [], playEpoch = 0;
+let previewMuted = !!LS.get('relab.muted', false);
+let previewVol = clamp(Number.isFinite(+LS.get('relab.vol', 1)) ? +LS.get('relab.vol', 1) : 1, 0, 1);
+const gainVal = () => previewMuted ? 0 : previewVol;
+function syncVolUI() { $('#vol').value = Math.round(previewVol * 100); $('#volVal').textContent = Math.round(previewVol * 100) + '%'; }
+syncVolUI();
+$('#vol').addEventListener('input', e => {
+  previewVol = clamp(+e.target.value / 100, 0, 1);
+  LS.set('relab.vol', previewVol);
+  if (masterGain && audioCtx) masterGain.gain.setValueAtTime(gainVal(), audioCtx.currentTime);
+  syncVolUI();
+});
+const VOL_ON_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9.5 9.5 0 0 1 0 14"/></svg>';
+const VOL_OFF_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+function updateMuteBtn() {
+  const b = $('#btnMute');
+  b.innerHTML = previewMuted ? VOL_OFF_SVG : VOL_ON_SVG;
+  b.classList.toggle('off', previewMuted);
+  b.title = previewMuted ? 'Unmute audio preview' : 'Mute audio preview';
+}
+updateMuteBtn();
+$('#btnMute').onclick = () => {
+  previewMuted = !previewMuted;
+  LS.set('relab.muted', previewMuted);
+  if (masterGain && audioCtx) masterGain.gain.setValueAtTime(gainVal(), audioCtx.currentTime);
+  updateMuteBtn();
+};
+function ensureAudioCtx() {
+  if (!audioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    audioCtx = new AC();
+    masterGain = audioCtx.createGain();
+    masterGain.gain.value = gainVal();
+    masterGain.connect(audioCtx.destination);
+  }
+  if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => { });
+  return audioCtx;
+}
+function stopAudioPreview() {
+  playEpoch++;
+  for (const n of activeAudioNodes) { try { n.stop(); } catch (e) { } try { n.disconnect(); } catch (e) { } }
+  activeAudioNodes.length = 0;
+}
+function scheduleClipAudio(buf, c, atTime) {
+  if (!audioCtx || !masterGain || !buf) return;
+  const endT = c.start + c.len;
+  if (endT <= atTime + 0.005) return;
+  const delay = Math.max(0, c.start - atTime);
+  const off = c.offset + Math.max(0, atTime - c.start);
+  const dur = Math.min(endT - Math.max(atTime, c.start), Math.max(0, buf.duration - off));
+  if (dur <= 0.005 || off >= buf.duration) return;
+  const node = audioCtx.createBufferSource();
+  node.buffer = buf;
+  node.connect(masterGain);
+  node.start(audioCtx.currentTime + delay, off, dur);
+  activeAudioNodes.push(node);
+  node.onended = () => { const i = activeAudioNodes.indexOf(node); if (i >= 0) activeAudioNodes.splice(i, 1); };
+}
+function startAudioPreview(atTime) {
+  stopAudioPreview();
+  const ctx = ensureAudioCtx();
+  if (!ctx) return;
+  const ep = playEpoch;
+  for (const tr of project.tracks) {
+    if (tr.hidden) continue;
+    for (const c of tr.clips) {
+      if (c.start + c.len <= atTime + 0.005) continue;
+      const src = sources.get(c.src);
+      if (!src) continue;
+      if (src.buf) scheduleClipAudio(src.buf, c, atTime);
+      else if (src.blob) ensureAudioBuf(c.src).then(buf => { if (playing && playEpoch === ep && buf) scheduleClipAudio(buf, c, getT()); });
+    }
+  }
+}
+
 const getT = () => playing ? playStartT + (performance.now() - playStartWall) / 1000 : curT;
 function play() {
-  if (!project.tracks.some(t => t.clips.length)) return;
+  if (!project.tracks.some(t => t.clips.length) && !project.captions.length) return;
   if (curT >= songEnd() - 0.02) curT = 0;
   playing = true; playStartT = curT; playStartWall = performance.now();
+  startAudioPreview(curT);
   updatePlayBtn(); markDirty();
 }
-function pause() { if (!playing) return; curT = getT(); playing = false; updatePlayBtn(); markDirty(); }
+function pause() { if (!playing) return; curT = getT(); playing = false; stopAudioPreview(); updatePlayBtn(); markDirty(); }
 function togglePlay() { playing ? pause() : play(); }
 function setTime(t) {
   curT = clamp(t, 0, songEnd());
-  if (playing) { playStartT = curT; playStartWall = performance.now(); }
+  if (playing) { playStartT = curT; playStartWall = performance.now(); startAudioPreview(curT); }
   markDirty();
 }
 function updatePlayBtn() { const b = $('#btnPlay'); b.innerHTML = playing ? '&#10073;&#10073;' : '&#9654;'; b.style.fontSize = playing ? '11px' : '14px'; }
@@ -1280,14 +1928,26 @@ new ResizeObserver(layoutPreview).observe($('#canvasWrap'));
 function tick() {
   requestAnimationFrame(tick);
   const t = getT();
-  if (playing) { if (t >= songEnd()) { pause(); curT = songEnd(); } dirty = true; }
+  if (playing) {
+    if (t >= songEnd()) { pause(); curT = songEnd(); }
+    else if (!$('#capTlWrap').hidden) {
+      // the caption timeline keeps its own camera; it only moves when playback runs off the edge
+      const m = tlMetrics(), mx = m.tToX(t);
+      if (mx > m.cw * 0.92 || mx < 0) tlScrollT = clamp(t - (m.cw * 0.08) / m.pps, 0, m.maxT);
+    }
+    dirty = true;
+  }
   syncVideo('bg', t, playing); syncVideo('fill', t, playing);
   if (!dirty) return;
   dirty = false;
   render(vctx, view.width, view.height, t, {
-    editor: true, selTrack: sel.track, selClip: sel.clip, hoverEdge, dropRow,
-    resizeRow: drag && drag.mode === 'resize' ? drag.row : null, snapT: drag && drag.mode === 'clip' ? drag.snapT : null,
+    editor: true, selTrack: sel.track, selClip: sel.clip, selCap: sel.cap, hoverEdge, dropRow,
+    hideDecor: viewMode === 'wide',
+    resizeRow: drag && drag.mode === 'resize' ? drag.row : null,
+    snapT: drag && drag.mode === 'clip' ? drag.snapT : null,
+    capSnap: drag && drag.mode === 'caption' ? drag.capSnap : null,
   });
+  drawCapTimeline();
   $('#timeLabel').textContent = fmtClock(t);
   const sc = $('#scrub');
   if (document.activeElement !== sc || playing) sc.value = t;
@@ -1306,6 +1966,10 @@ function edgeAt(L, y, k) {
   return null;
 }
 function hit(L, x, y, k) {
+  for (let i = editorCapBoxes.length - 1; i >= 0; i--) {
+    const b = editorCapBoxes[i];
+    if (x >= b.x - 6 && x <= b.x + b.w + 6 && y >= b.y - 6 && y <= b.y + b.h + 6) return { type: 'caption', cap: b.c };
+  }
   if (!project.tracks.length) return { type: 'none' };
   const phx = L.tToX(getT());
   if (x >= L.lanesX - 4 && Math.abs(x - phx) <= 8 * k && phx >= L.lanesX - 1) return { type: 'playhead' };
@@ -1322,17 +1986,38 @@ function hit(L, x, y, k) {
   return { type: 'lane', row };
 }
 function select(trackId, clipId) {
-  sel = { track: trackId, clip: clipId || null };
+  sel = { track: trackId, clip: clipId || null, cap: sel.cap };
   renderTrackList(); markDirty();
   if (trackId) requestAnimationFrame(() => { const c = $(`.tcard[data-id="${trackId}"]`); if (c) c.scrollIntoView({ block: 'nearest' }); });
+}
+function selectCap(capId) {
+  sel.cap = capId || null;
+  renderCapUI(); drawCapTimeline(); markDirty();
+}
+function snapCapCoord(val, dimPx, k) {
+  const thr = 14 * k / dimPx;
+  const majors = [0.5, 0.25, 0.75, 0.1, 0.9, 1 / 3, 2 / 3];
+  for (const m of majors) if (Math.abs(val - m) < thr) return { v: m, guide: m };
+  const step = 0.05, g = Math.round(val / step) * step;
+  if (Math.abs(val - g) < thr * 0.85) return { v: num(g, 3), guide: g };
+  return { v: val, guide: null };
 }
 view.addEventListener('pointerdown', e => {
   if (exporting || e.button !== 0) return;
   closeColor();
   const { L, x, y, k } = viewLogical(e), h = hit(L, x, y, k);
-  if (h.type === 'none') { if (sel.track || sel.clip) select(null, null); return; }
+  if (h.type === 'none') {
+    if (sel.track || sel.clip) select(null, null);
+    if (sel.cap) selectCap(null);
+    return;
+  }
   view.setPointerCapture(e.pointerId);
-  if (h.type === 'playhead' || h.type === 'ruler') {
+  if (h.type === 'caption') {
+    selectCap(h.cap.id); showTab('captions');
+    if (look.capPos === 'manual') {
+      drag = { mode: 'caption', capId: h.cap.id, startX: x, startY: y, origX: h.cap.x, origY: h.cap.y, snap: snap(), moved: false, capSnap: null };
+    }
+  } else if (h.type === 'playhead' || h.type === 'ruler') {
     if (h.type === 'ruler') setTime(L.xToT(x));
     // drag moves the song position by how far the mouse moves, so the view scrolls along live
     drag = { mode: 'scrub', startX: x, startT: getT(), wasPlaying: playing };
@@ -1353,8 +2038,26 @@ view.addEventListener('pointermove', e => {
     const h = hit(L, x, y, k);
     const he = h.type === 'edge' ? h.row : null;
     if (he !== hoverEdge) { hoverEdge = he; markDirty(); }
-    view.style.cursor = { playhead: 'ew-resize', ruler: 'pointer', edge: 'ns-resize', clip: 'grab', header: 'pointer', lane: 'pointer' }[h.type] || 'default';
+    const capCur = h.type === 'caption' ? (look.capPos === 'manual' ? 'grab' : 'pointer') : null;
+    view.style.cursor = capCur || { playhead: 'ew-resize', ruler: 'pointer', edge: 'ns-resize', clip: 'grab', header: 'pointer', lane: 'pointer' }[h.type] || 'default';
     return;
+  }
+  if (drag.mode === 'caption') {
+    const c = findCap(drag.capId);
+    if (!c) return;
+    if (!drag.moved && Math.hypot(x - drag.startX, y - drag.startY) < 3 * k) return;
+    if (!drag.moved) { drag.moved = true; pushUndo(drag.snap); }
+    view.style.cursor = 'grabbing';
+    let nx = clamp(drag.origX + (x - drag.startX) / L.lw, 0.03, 0.97);
+    let ny = clamp(drag.origY + (y - drag.startY) / L.lh, 0.05, 0.95);
+    drag.capSnap = null;
+    if (look.capSnapGrid && !e.altKey) {
+      const sx = snapCapCoord(nx, L.lw, k), sy = snapCapCoord(ny, L.lh, k);
+      nx = clamp(sx.v, 0.03, 0.97); ny = clamp(sy.v, 0.05, 0.95);
+      drag.capSnap = { x: sx.guide, y: sy.guide };
+    }
+    c.x = num(nx, 4); c.y = num(ny, 4);
+    markDirty(); return;
   }
   if (drag.mode === 'scrub') { setTime(drag.startT + (x - drag.startX) / L.pps); return; }
   if (drag.mode === 'resize') {
@@ -1567,7 +2270,7 @@ $('#trackList').addEventListener('click', e => {
   if (act === 'dup') { duplicateTrack(tr); return; }
   if (act === 'del') {
     if (!b.dataset.armed) { b.dataset.armed = '1'; b.textContent = 'Click again to delete'; setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; b.textContent = 'Delete track'; } }, 3000); return; }
-    pushUndo(); project.tracks.splice(project.tracks.indexOf(tr), 1); sel = { track: null, clip: null }; afterChange(); toast('Track deleted (Ctrl+Z to undo)'); return;
+    pushUndo(); project.tracks.splice(project.tracks.indexOf(tr), 1); sel = { track: null, clip: null, cap: sel.cap }; afterChange(); toast('Track deleted (Ctrl+Z to undo)'); return;
   }
   if (act === 'unselect') { select(tr.id, null); return; }
   if (act === 'clipDel') { deleteSelectedClip(); return; }
@@ -1623,14 +2326,17 @@ function bindNS(id, apply) {
 function afterChange(opts = {}) {
   if (sel.clip && !findClip(sel.clip)) sel.clip = null;
   if (sel.track && !findTrack(sel.track)) sel.track = null;
+  if (sel.cap && !findCap(sel.cap)) sel.cap = null;
   curT = clamp(curT, 0, songEnd());
   $('#emptyState').hidden = project.tracks.length > 0;
   renderTrackList();
+  renderCapUI();
   if (project.people.some(p => p.pic && !media.has(p.pic))) loadPeoplePics();
   if (opts.style) { syncStyleUI(); ensureMedia(look.fillMedia).then(() => { syncStyleUI(); markDirty(); }); ensureMedia(look.bgMedia).then(() => { syncStyleUI(); markDirty(); }); }
+  if (playing) startAudioPreview(getT());
   $('#scrub').max = songEnd();
   $('#durLabel').textContent = fmtClock(songEnd());
-  syncRangeInfo(); updateUndoUI(); saveSoon(); markDirty();
+  syncRangeInfo(); updateUndoUI(); saveSoon(); drawCapTimeline(); markDirty();
 }
 
 /* =====================================================================
@@ -1676,32 +2382,66 @@ function closeColor() {
 document.addEventListener('pointerdown', e => { if (pop && !$('#colorPop').contains(e.target) && !pop.anchor.contains(e.target)) closeColor(); }, true);
 
 /* =====================================================================
-   Style tab
+   Style & Captions tabs
    ===================================================================== */
-function setLook(k, v) { look[k] = v; if (k === 'trackHeight') project.tracks.forEach(t => { t.h = v; }); syncShow(); markDirty(); }
-function syncShow() { document.querySelectorAll('#tab-style [data-show]').forEach(el => { const [k, vals] = el.dataset.show.split('='); el.hidden = !vals.split('|').includes(String(look[k])); }); }
+$('#capFontSel').innerHTML = CAP_FONTS.map(g =>
+  `<optgroup label="${esc(g.cat)}">${g.items.map(([n]) => `<option value="${esc(n)}">${esc(n)}</option>`).join('')}</optgroup>`
+).join('');
+/* captions can be styled all at once, or one at a time; placement stays shared */
+const CAP_SHARED_KEYS = ['capPos', 'capSnapGrid', 'capWrapAvatar', 'capMaxW', 'capAlign'];
+const CAP_ONE_KEYS = CAP_KEYS.filter(k => !CAP_SHARED_KEYS.includes(k));
+const capOverrideFor = k => {
+  if (capScope !== 'one' || !CAP_ONE_KEYS.includes(k)) return null;
+  return findCap(sel.cap);
+};
+function styleValue(k) {
+  const c = capOverrideFor(k);
+  return c && k in c.o ? c.o[k] : look[k];
+}
+function styleIsCustom(k) {
+  const c = capOverrideFor(k);
+  return !!(c && k in c.o);
+}
+function setStyleValue(k, v) {
+  const c = capOverrideFor(k);
+  if (c) c.o[k] = v; else look[k] = v;
+  if (k === 'trackHeight' && !c) project.tracks.forEach(t => { t.h = v; });
+  syncShow(); markDirty();
+}
+function syncShow() {
+  document.querySelectorAll('#tab-style [data-show], #tab-captions [data-show]').forEach(el => {
+    const [k, raw] = el.dataset.show.split('=');
+    const neg = raw.startsWith('!');
+    const vals = (neg ? raw.slice(1) : raw).split('|');
+    const match = vals.includes(String(styleValue(k)));
+    el.hidden = neg ? match : !match;
+  });
+}
 function syncStyleUI() {
-  document.querySelectorAll('#tab-style [data-k]').forEach(el => {
-    const k = el.dataset.k, v = look[k];
-    if (el.classList.contains('seg')) el.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  document.querySelectorAll('#tab-style [data-k], #tab-captions [data-k]').forEach(el => {
+    const k = el.dataset.k, v = styleValue(k);
+    if (el.classList.contains('seg')) el.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === String(v)));
     else if (el.type === 'checkbox') el.checked = !!v;
     else if (document.activeElement !== el) el.value = el.type === 'number' && el.hasAttribute('data-pct') ? Math.round(v * 100) : v;
   });
-  document.querySelectorAll('#tab-style [data-color] i').forEach(i => { i.style.background = look[i.parentElement.dataset.color]; });
+  document.querySelectorAll('#tab-style [data-color] i, #tab-captions [data-color] i').forEach(i => { i.style.background = styleValue(i.parentElement.dataset.color); });
   const bpm = $('#bpm'); if (document.activeElement !== bpm) bpm.value = project.bpm;
+  loadCapFont(styleValue('capFont'));
   renderMediaSlot('fill'); renderMediaSlot('bg');
-  syncShow(); syncZoom();
+  syncCapScopeUI(); syncFontBtn(); syncShow(); syncZoom();
 }
 (function bindStyle() {
   let s0 = null;
   const begin = () => { if (!s0) s0 = snap(); };
   const commit = () => { if (s0 && s0 !== snap()) pushUndo(s0); s0 = null; saveSoon(); };
-  document.querySelectorAll('#tab-style [data-k]').forEach(el => {
+  document.querySelectorAll('#tab-style [data-k], #tab-captions [data-k]').forEach(el => {
     const k = el.dataset.k;
     if (el.classList.contains('seg')) {
-      el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || look[k] === b.dataset.v) return; pushUndo(); setLook(k, b.dataset.v); syncStyleUI(); saveSoon(); });
+      el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || String(styleValue(k)) === b.dataset.v) return; pushUndo(); setStyleValue(k, b.dataset.v); syncStyleUI(); saveSoon(); });
     } else if (el.type === 'checkbox') {
-      el.addEventListener('change', () => { pushUndo(); setLook(k, el.checked); saveSoon(); });
+      el.addEventListener('change', () => { pushUndo(); setStyleValue(k, el.checked); saveSoon(); });
+    } else if (el.tagName === 'SELECT') {
+      el.addEventListener('change', () => { pushUndo(); setStyleValue(k, el.value); if (k === 'capFont') loadCapFont(el.value); saveSoon(); });
     } else {
       const pct = el.hasAttribute('data-pct');
       el.addEventListener(el.type === 'range' ? 'pointerdown' : 'focus', begin);
@@ -1710,14 +2450,15 @@ function syncStyleUI() {
         if (el.value === '' || !isFinite(v)) return;
         if (el.type === 'number') v = clamp(v, +el.min, +el.max);
         if (pct && el.type === 'number') v /= 100;
-        begin(); setLook(k, v);
-        document.querySelectorAll(`#tab-style [data-k="${k}"]`).forEach(o => { if (o !== el) o.value = o.type === 'number' && pct ? Math.round(v * 100) : v; });
+        begin(); setStyleValue(k, v);
+        document.querySelectorAll(`#tab-style [data-k="${k}"], #tab-captions [data-k="${k}"]`).forEach(o => { if (o !== el) o.value = o.type === 'number' && pct ? Math.round(v * 100) : v; });
       });
       el.addEventListener('change', () => { commit(); syncStyleUI(); if (k === 'trackHeight') renderTrackList(); });
     }
   });
-  document.querySelectorAll('#tab-style [data-color]').forEach(b => {
-    b.addEventListener('click', () => openColor(b, look[b.dataset.color], c => { look[b.dataset.color] = c; syncStyleUI(); renderTrackList(); markDirty(); }));
+  document.querySelectorAll('#tab-style [data-color], #tab-captions [data-color]').forEach(b => {
+    const k = b.dataset.color;
+    b.addEventListener('click', () => openColor(b, styleValue(k), c => { setStyleValue(k, c); syncStyleUI(); renderTrackList(); markDirty(); }));
   });
 })();
 $('#bpm').addEventListener('change', e => { const v = +e.target.value; if (v >= 20 && v <= 400) { pushUndo(); project.bpm = v; saveSoon(); markDirty(); } else e.target.value = project.bpm; });
@@ -1733,10 +2474,415 @@ $('#btnFit').onclick = () => {
 $('#btnResetStyle').onclick = () => {
   pushUndo();
   const keep = { fillMedia: look.fillMedia, bgMedia: look.bgMedia, fillTiming: look.fillTiming, bgTiming: look.bgTiming, zoomPct: look.zoomPct };
+  for (const k of CAP_KEYS) keep[k] = look[k];   // captions have their own reset button
   look = normLook(Object.assign({}, DEFAULT_LOOK, keep));
   project.tracks.forEach(t => { t.h = look.trackHeight; });
   afterChange({ style: true }); toast('Style reset (Ctrl+Z to undo)');
 };
+
+/* ---------- captions: all-at-once or one caption at a time ---------- */
+function syncCapScopeUI() {
+  const one = capScope === 'one';
+  document.querySelectorAll('#capScope button').forEach(b => b.classList.toggle('on', b.dataset.v === (one ? 'one' : 'all')));
+  $('#capScopeNote').textContent = !one
+    ? 'Style changes below apply to every caption. Pick “This caption” to give one caption its own look.'
+    : findCap(sel.cap)
+      ? 'Changes below apply only to the selected caption.'
+      : 'Select a caption first. Until you do, changes apply to every caption.';
+}
+document.querySelector('#capScope').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  capScope = b.dataset.v === 'one' ? 'one' : 'all';
+  LS.set('relab.capScope', capScope);
+  syncStyleUI();
+});
+$('#btnResetCaps').onclick = () => {
+  pushUndo();
+  for (const k of CAP_KEYS) look[k] = DEFAULT_LOOK[k];
+  for (const c of project.captions) c.o = {};
+  afterChange({ style: true });
+  toast('Captions reset to default (Ctrl+Z to undo)');
+};
+
+/* font picker with a preview of every font, loaded only when it scrolls into view */
+const fontPop = document.createElement('div');
+fontPop.className = 'font-pop'; fontPop.hidden = true; fontPop.setAttribute('role', 'listbox');
+document.body.appendChild(fontPop);
+let fontIO = null;
+function syncFontBtn() {
+  const f = styleValue('capFont'), b = $('#capFontBtn');
+  b.textContent = f;
+  b.style.fontFamily = `"${f}", ${FONT}`;
+  b.setAttribute('aria-expanded', String(!fontPop.hidden));
+}
+function closeFontPop() {
+  fontPop.hidden = true;
+  if (fontIO) { fontIO.disconnect(); fontIO = null; }
+  syncFontBtn();
+}
+function openFontPop() {
+  const cur = styleValue('capFont');
+  fontPop.innerHTML = CAP_FONTS.map(g => `<div class="fcat">${esc(g.cat)}</div>` +
+    g.items.map(([n]) => `<button class="fitem${n === cur ? ' on' : ''}" data-f="${esc(n)}">${esc(n)}</button>`).join('')).join('');
+  fontPop.hidden = false;
+  const r = $('#capFontBtn').getBoundingClientRect(), w = 262, ph = fontPop.offsetHeight;
+  fontPop.style.left = clamp(r.left, 8, innerWidth - w - 8) + 'px';
+  fontPop.style.top = (r.bottom + ph + 8 > innerHeight ? Math.max(8, r.top - ph - 6) : r.bottom + 6) + 'px';
+  fontIO = new IntersectionObserver(en => { for (const e of en) if (e.isIntersecting) { loadCapFont(e.target.dataset.f); fontIO.unobserve(e.target); } }, { root: fontPop });
+  fontPop.querySelectorAll('.fitem').forEach(el => { el.style.fontFamily = `"${el.dataset.f}", ${FONT}`; fontIO.observe(el); });
+  syncFontBtn();
+}
+fontPop.onclick = e => {
+  const it = e.target.closest('.fitem'); if (!it) return;
+  const sel = $('#capFontSel');
+  sel.value = it.dataset.f;
+  sel.dispatchEvent(new Event('change'));
+  closeFontPop();
+};
+$('#capFontBtn').onclick = () => fontPop.hidden ? openFontPop() : closeFontPop();
+document.addEventListener('pointerdown', e => {
+  if (!fontPop.hidden && !fontPop.contains(e.target) && e.target !== $('#capFontBtn')) closeFontPop();
+}, true);
+
+/* =====================================================================
+   Captions tab & timeline
+   ===================================================================== */
+function sortedCaptions() { return [...project.captions].sort((a, b) => a.start - b.start); }
+function renderCapUI() {
+  const c = findCap(sel.cap);
+  $('#capSelBox').hidden = !c;
+  if (c) {
+    const txt = $('#capText'), cs = $('#capStart'), ce = $('#capEnd'), trSel = $('#capTrack');
+    if (document.activeElement !== txt) txt.value = c.text;
+    if (document.activeElement !== cs) cs.value = num(c.start, 2);
+    if (document.activeElement !== ce) ce.value = num(c.end, 2);
+    const opts = '<option value="">Auto (first vocal / track)</option>' +
+      project.tracks.map(t => `<option value="${t.id}"${c.trackId === t.id ? ' selected' : ''}>${esc(t.name)}</option>`).join('');
+    trSel.innerHTML = opts;
+    trSel.value = c.trackId && findTrack(c.trackId) ? c.trackId : '';
+  }
+  const list = $('#capList'), items = sortedCaptions();
+  list.innerHTML = items.length ? items.map(x => {
+    const txt = x.text.trim() ? esc(x.text.replace(/\s+/g, ' ')) : '<i style="color:var(--faint)">(empty)</i>';
+    const own = x.o && Object.keys(x.o).length ? '<span class="cap-c" title="This caption has its own style">custom</span>' : '';
+    return `<button class="cap-item${sel.cap === x.id ? ' on' : ''}" data-cap="${x.id}"><span class="cap-t">${fmtClock(x.start, 1)}–${fmtClock(x.end, 1)}</span><span class="cap-s">${txt}</span>${own}</button>`;
+  }).join('') : '<div class="list-empty">No captions yet</div>';
+  const tlSplit = $('#btnTlSplit'), tlDel = $('#btnTlDel');
+  if (tlSplit) tlSplit.disabled = !c && !project.captions.some(x => getT() > x.start + 0.1 && getT() < x.end - 0.1);
+  if (tlDel) tlDel.disabled = !c;
+  if (capScope === 'one') syncStyleUI(); else syncCapScopeUI();
+}
+function addCaptionAt(t, focusInput = true) {
+  pushUndo();
+  const start = Math.max(0, num(t, 2));
+  const next = sortedCaptions().find(x => x.start > start + 0.35);
+  const end = next ? Math.min(start + 2.5, num(next.start, 2)) : num(start + 2.5, 2);
+  const prev = findCap(sel.cap);
+  const cap = {
+    id: uid(), text: '', start, end: Math.max(start + 0.3, end),
+    x: prev ? prev.x : 0.5, y: prev ? prev.y : 0.82,
+    trackId: prev ? prev.trackId : null, o: {},
+  };
+  project.captions.push(cap);
+  sel.cap = cap.id;
+  afterChange();
+  if (focusInput) {
+    showTab('captions');
+    requestAnimationFrame(() => { const el = $('#capText'); if (el) { el.focus(); el.select(); } });
+  }
+  return cap;
+}
+function splitCaptionAtPlayhead() {
+  const t = getT();
+  let c = findCap(sel.cap);
+  if (!c || !(t > c.start + 0.1 && t < c.end - 0.1)) {
+    c = project.captions.find(x => t > x.start + 0.1 && t < x.end - 0.1);
+  }
+  if (!c) { toast('Move the playhead inside a caption to split it.', true); return; }
+  pushUndo();
+  const ratio = (t - c.start) / (c.end - c.start);
+  const words = c.text.trim().split(/\s+/).filter(Boolean);
+  let t1 = c.text, t2 = c.text;
+  if (words.length >= 2) {
+    const splitIdx = clamp(Math.round(words.length * ratio), 1, words.length - 1);
+    t1 = words.slice(0, splitIdx).join(' ');
+    t2 = words.slice(splitIdx).join(' ');
+  }
+  const origEnd = c.end, splitT = num(t, 2);
+  c.end = splitT; c.text = t1;
+  const second = { id: uid(), text: t2, start: splitT, end: origEnd, x: c.x, y: c.y, trackId: c.trackId, o: Object.assign({}, c.o) };
+  project.captions.push(second);
+  sel.cap = second.id;
+  afterChange();
+}
+function deleteSelectedCap() {
+  const i = project.captions.findIndex(x => x.id === sel.cap);
+  if (i < 0) return;
+  pushUndo();
+  project.captions.splice(i, 1);
+  sel.cap = null;
+  afterChange();
+}
+function copySelectedCap() {
+  const c = findCap(sel.cap);
+  if (!c) return false;
+  capClipboard = { text: c.text, dur: Math.max(0.1, c.end - c.start), x: c.x, y: c.y, trackId: c.trackId, o: Object.assign({}, c.o) };
+  toast('Caption copied');
+  return true;
+}
+function pasteCap() {
+  if (!capClipboard) return false;
+  pushUndo();
+  const start = num(getT(), 2);
+  project.captions.push({
+    id: uid(), text: capClipboard.text, start, end: num(start + capClipboard.dur, 2),
+    x: capClipboard.x, y: capClipboard.y, trackId: capClipboard.trackId, o: Object.assign({}, capClipboard.o),
+  });
+  sel.cap = project.captions[project.captions.length - 1].id;
+  showTab('captions'); setTime(start); afterChange();
+  return true;
+}
+$('#btnAddCap').onclick = () => addCaptionAt(getT(), true);
+$('#btnTlAdd').onclick = () => addCaptionAt(getT(), true);
+$('#btnTlSplit').onclick = splitCaptionAtPlayhead;
+$('#btnTlDel').onclick = deleteSelectedCap;
+$('#btnCapDel').onclick = deleteSelectedCap;
+$('#btnCapJump').onclick = () => { const c = findCap(sel.cap); if (c) setTime(c.start); };
+$('#btnCapDup').onclick = () => {
+  const c = findCap(sel.cap); if (!c) return;
+  pushUndo();
+  const dur = Math.max(0.2, c.end - c.start);
+  const copy = Object.assign({}, c, { id: uid(), start: num(c.end, 2), end: num(c.end + dur, 2) });
+  project.captions.push(copy); sel.cap = copy.id; setTime(copy.start); afterChange();
+};
+{
+  let capSnap = null;
+  const txt = $('#capText');
+  txt.onfocus = () => { capSnap = snap(); };
+  txt.oninput = () => {
+    const c = findCap(sel.cap); if (!c) return;
+    c.text = txt.value;
+    const item = $(`.cap-item[data-cap="${c.id}"] .cap-s`);
+    if (item) item.textContent = c.text.trim() ? c.text.replace(/\s+/g, ' ') : '(empty)';
+    drawCapTimeline(); markDirty();
+  };
+  txt.onchange = () => { if (capSnap && capSnap !== snap()) pushUndo(capSnap); capSnap = snap(); afterChange(); };
+}
+$('#capStart').onchange = e => {
+  const c = findCap(sel.cap), v = +e.target.value;
+  if (!c || !isFinite(v)) return;
+  pushUndo(); c.start = Math.max(0, num(v, 2)); if (c.end <= c.start + 0.1) c.end = num(c.start + 0.2, 2); afterChange();
+};
+$('#capEnd').onchange = e => {
+  const c = findCap(sel.cap), v = +e.target.value;
+  if (!c || !isFinite(v)) return;
+  pushUndo(); c.end = Math.max(c.start + 0.1, num(v, 2)); afterChange();
+};
+$('#capStartHere').onclick = () => {
+  const c = findCap(sel.cap); if (!c) return;
+  pushUndo(); c.start = Math.max(0, num(getT(), 2)); if (c.end <= c.start + 0.1) c.end = num(c.start + 0.2, 2); afterChange();
+};
+$('#capEndHere').onclick = () => {
+  const c = findCap(sel.cap); if (!c) return;
+  pushUndo(); c.end = Math.max(c.start + 0.1, num(getT(), 2)); afterChange();
+};
+$('#capTrack').onchange = e => {
+  const c = findCap(sel.cap); if (!c) return;
+  pushUndo(); c.trackId = e.target.value || null; afterChange();
+};
+$('#capList').addEventListener('click', e => {
+  const b = e.target.closest('.cap-item'); if (!b) return;
+  const c = findCap(b.dataset.cap); if (!c) return;
+  selectCap(c.id);
+  const t = getT();
+  if (t < c.start || t > c.end) setTime(c.start);
+});
+
+/* caption timeline bar */
+const capTl = $('#capTimeline'), tlctx = capTl.getContext('2d');
+let tlDrag = null;
+function syncCapTlBtn() {
+  const open = !$('#capTlWrap').hidden;
+  $('#btnCapTl').classList.toggle('on', open);
+}
+function setCapTlOpen(open) {
+  $('#capTlWrap').hidden = !open;
+  LS.set('relab.capTl', open);
+  syncCapTlBtn();
+  layoutPreview();
+  drawCapTimeline();
+}
+$('#btnCapTl').onclick = () => setCapTlOpen($('#capTlWrap').hidden);
+$('#btnTlClose').onclick = () => setCapTlOpen(false);
+function tlMetrics() {
+  const rect = capTl.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  const cw = Math.max(100, Math.round(rect.width)), ch = Math.max(40, Math.round(rect.height));
+  if (capTl.width !== Math.round(cw * dpr) || capTl.height !== Math.round(ch * dpr)) {
+    capTl.width = Math.round(cw * dpr); capTl.height = Math.round(ch * dpr);
+  }
+  const t = getT(), pps = clamp((tlZoom / 100) * 110, 22, 260);
+  const maxT = maxScrollT(pps, cw);
+  const scroll = clamp(tlScrollT, 0, maxT) * pps;
+  return {
+    dpr, cw, ch, t, pps, scroll, maxT,
+    tToX: tt => tt * pps - scroll,
+    xToT: x => Math.max(0, (x + scroll) / pps),
+  };
+}
+function syncTlZoom() { $('#tlZoomVal').textContent = Math.round(tlZoom) + '%'; }
+function setTlZoom(v) { tlZoom = clamp(Math.round(v), 20, 800); LS.set('relab.tlZoom', tlZoom); syncTlZoom(); drawCapTimeline(); }
+$('#tlZoomIn').onclick = () => setTlZoom(tlZoom * 1.25);
+$('#tlZoomOut').onclick = () => setTlZoom(tlZoom / 1.25);
+$('#tlZoomVal').onclick = () => setTlZoom(100);
+syncTlZoom();
+function drawCapTimeline() {
+  if ($('#capTlWrap').hidden) return;
+  const m = tlMetrics();
+  tlctx.save();
+  tlctx.setTransform(m.dpr, 0, 0, m.dpr, 0, 0);
+  tlctx.clearRect(0, 0, m.cw, m.ch);
+  tlctx.fillStyle = '#0f0f12'; tlctx.fillRect(0, 0, m.cw, m.ch);
+  // subtle vocal/first track waveform guide in background
+  const guideTr = project.tracks.find(tr => !tr.hidden && tr.type === 'vocal' && tr.clips.length) || project.tracks.find(tr => !tr.hidden && tr.clips.length);
+  if (guideTr) {
+    tlctx.fillStyle = 'rgba(255,255,255,0.08)';
+    const midY = 47, ampMax = 21;
+    for (const cl of guideTr.clips) {
+      const src = sources.get(cl.src); if (!src) continue;
+      const x0 = Math.max(0, Math.floor(m.tToX(cl.start))), x1 = Math.min(m.cw, Math.ceil(m.tToX(cl.start + cl.len)));
+      for (let x = x0; x < x1; x += 2) {
+        const tt = m.xToT(x), st = cl.offset + tt - cl.start;
+        const lv = rangeMax(src.peak, st, st + 2 / m.pps) / src.max;
+        const h = Math.max(1, lv * ampMax);
+        tlctx.fillRect(x, midY - h, 1.5, h * 2);
+      }
+    }
+  }
+  // ruler strip
+  tlctx.fillStyle = '#151519'; tlctx.fillRect(0, 0, m.cw, 19);
+  tlctx.strokeStyle = '#25252b'; tlctx.lineWidth = 1;
+  tlctx.beginPath(); tlctx.moveTo(0, 19.5); tlctx.lineTo(m.cw, 19.5); tlctx.stroke();
+  const iv = [0.5, 1, 2, 5, 10, 15, 30, 60].find(v => v * m.pps >= 56) || 60;
+  const t0 = m.xToT(0), t1 = m.xToT(m.cw);
+  tlctx.font = `600 10px ${FONT}`; tlctx.textAlign = 'left'; tlctx.textBaseline = 'middle';
+  for (let i = Math.floor(t0 / iv); i <= Math.ceil(t1 / iv); i++) {
+    const tt = i * iv; if (tt < 0) continue;
+    const x = m.tToX(tt);
+    tlctx.fillStyle = '#3c3c44'; tlctx.fillRect(x, 12, 1, 7);
+    tlctx.fillStyle = '#8b8b95'; tlctx.fillText(fmtClock(tt, iv < 1 ? 1 : 0), x + 4, 10);
+  }
+  // caption blocks
+  for (const c of sortedCaptions()) {
+    const x0 = m.tToX(c.start), x1 = m.tToX(c.end);
+    if (x1 < -4 || x0 > m.cw + 4) continue;
+    const w = Math.max(8, x1 - x0), isSel = c.id === sel.cap;
+    tlctx.fillStyle = isSel ? 'rgba(255,255,255,0.2)' : 'rgba(176,137,159,0.28)';
+    rr(tlctx, x0, 24, w, m.ch - 30, 6); tlctx.fill();
+    tlctx.strokeStyle = isSel ? '#ffffff' : 'rgba(255,255,255,0.35)';
+    tlctx.lineWidth = isSel ? 1.8 : 1; tlctx.stroke();
+    if (w > 18) {
+      tlctx.save();
+      tlctx.beginPath(); tlctx.rect(x0 + 6, 24, w - 12, m.ch - 30); tlctx.clip();
+      tlctx.fillStyle = isSel ? '#ffffff' : '#e4e4e7';
+      tlctx.font = `600 11.5px ${FONT}`; tlctx.textAlign = 'left'; tlctx.textBaseline = 'middle';
+      tlctx.fillText(c.text.trim() ? c.text.replace(/\s+/g, ' ') : '(empty)', x0 + 7, 24 + (m.ch - 30) / 2);
+      tlctx.restore();
+    }
+    if (isSel && w > 14) {
+      tlctx.fillStyle = '#ffffff';
+      tlctx.fillRect(x0 + 2, 34, 2, m.ch - 50);
+      tlctx.fillRect(x0 + w - 4, 34, 2, m.ch - 50);
+    }
+  }
+  // playhead
+  const px = m.tToX(m.t);
+  if (px >= -2 && px <= m.cw + 2) {
+    tlctx.fillStyle = look.playheadColor || '#ffffff';
+    tlctx.fillRect(px - 1, 0, 2, m.ch);
+    tlctx.beginPath(); tlctx.moveTo(px - 5, 0); tlctx.lineTo(px + 5, 0); tlctx.lineTo(px, 7); tlctx.closePath(); tlctx.fill();
+  }
+  tlctx.restore();
+}
+function hitCapTl(m, x, y) {
+  if (y < 20) return { type: 'scrub' };
+  const caps = sortedCaptions();
+  for (let i = caps.length - 1; i >= 0; i--) {
+    const c = caps[i], x0 = m.tToX(c.start), x1 = Math.max(x0 + 8, m.tToX(c.end));
+    if (x >= x0 - 4 && x <= x1 + 4) {
+      if (Math.abs(x - x0) <= 7) return { type: 'left', cap: c };
+      if (Math.abs(x - x1) <= 7) return { type: 'right', cap: c };
+      return { type: 'move', cap: c };
+    }
+  }
+  return { type: 'scrub' };
+}
+function tlSnapTime(t, ignoreCap, pps) {
+  const thr = 8 / pps, cands = [0, getT()];
+  for (const o of project.captions) if (o !== ignoreCap) cands.push(o.start, o.end);
+  let best = null;
+  for (const p of cands) { const d = Math.abs(t - p); if (d < thr && (!best || d < best.d)) best = { d, t: p }; }
+  return best ? best.t : t;
+}
+capTl.addEventListener('pointerdown', e => {
+  if (exporting || e.button !== 0) return;
+  const r = capTl.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, m = tlMetrics(), h = hitCapTl(m, x, y);
+  capTl.setPointerCapture(e.pointerId);
+  if (h.type === 'scrub') {
+    setTime(m.xToT(x));
+    tlDrag = { mode: 'scrub', wasPlaying: playing };
+    if (playing) pause();
+  } else {
+    selectCap(h.cap.id); showTab('captions');
+    tlDrag = { mode: h.type, capId: h.cap.id, startX: x, origStart: h.cap.start, origEnd: h.cap.end, snap: snap(), moved: false };
+  }
+});
+capTl.addEventListener('pointermove', e => {
+  const r = capTl.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, m = tlMetrics();
+  if (!tlDrag) {
+    const h = hitCapTl(m, x, y);
+    capTl.style.cursor = (h.type === 'left' || h.type === 'right') ? 'ew-resize' : h.type === 'move' ? 'grab' : 'pointer';
+    return;
+  }
+  if (tlDrag.mode === 'scrub') { setTime(m.xToT(x)); return; }
+  const c = findCap(tlDrag.capId); if (!c) return;
+  if (!tlDrag.moved && Math.abs(x - tlDrag.startX) < 3) return;
+  if (!tlDrag.moved) { tlDrag.moved = true; pushUndo(tlDrag.snap); }
+  const dt = (x - tlDrag.startX) / m.pps;
+  if (tlDrag.mode === 'move') {
+    const dur = tlDrag.origEnd - tlDrag.origStart;
+    let ns = Math.max(0, tlDrag.origStart + dt);
+    if (!e.altKey) {
+      const s0 = tlSnapTime(ns, c, m.pps), s1 = tlSnapTime(ns + dur, c, m.pps);
+      if (Math.abs(s0 - ns) <= Math.abs(s1 - (ns + dur)) && s0 !== ns) ns = s0;
+      else if (s1 !== ns + dur) ns = Math.max(0, s1 - dur);
+    }
+    c.start = num(ns, 2); c.end = num(ns + dur, 2);
+  } else if (tlDrag.mode === 'left') {
+    let ns = clamp(tlDrag.origStart + dt, 0, tlDrag.origEnd - 0.1);
+    if (!e.altKey) ns = clamp(tlSnapTime(ns, c, m.pps), 0, tlDrag.origEnd - 0.1);
+    c.start = num(ns, 2);
+  } else if (tlDrag.mode === 'right') {
+    let ne = Math.max(tlDrag.origStart + 0.1, tlDrag.origEnd + dt);
+    if (!e.altKey) ne = Math.max(tlDrag.origStart + 0.1, tlSnapTime(ne, c, m.pps));
+    c.end = num(ne, 2);
+  }
+  renderCapUI(); drawCapTimeline(); markDirty();
+});
+function endTlDrag() {
+  if (!tlDrag) return;
+  if (tlDrag.mode === 'scrub') { if (tlDrag.wasPlaying) play(); }
+  else if (tlDrag.moved) afterChange();
+  tlDrag = null;
+}
+capTl.addEventListener('pointerup', endTlDrag);
+capTl.addEventListener('pointercancel', endTlDrag);
+capTl.addEventListener('wheel', e => {
+  e.preventDefault();
+  const m = tlMetrics();
+  if (e.ctrlKey || e.metaKey) { setTlZoom(tlZoom * Math.exp(-e.deltaY * 0.0015)); return; }
+  tlScrollT = clamp(tlScrollT + (e.deltaX || e.deltaY) / m.pps, 0, m.maxT);
+  drawCapTimeline();
+}, { passive: false });
 
 /* ---------- picture / video slots (clip fill and background) ---------- */
 let pendingSlot = null, pendingAudioTrack = null, pendingAvatarTrack = null;
@@ -1848,7 +2994,49 @@ function download(blob, name) {
   setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 }
 const yieldNow = () => new Promise(r => { const ch = new MessageChannel(); ch.port1.onmessage = () => r(); ch.port2.postMessage(0); });
-async function ensureFonts() { try { await Promise.race([document.fonts.load(`600 24px ${FONT}`), new Promise(r => setTimeout(r, 2500))]); } catch (e) { } }
+async function ensureFonts() {
+  try {
+    const jobs = [document.fonts.load(`600 24px ${FONT}`)];
+    if (look.capFont && look.capFont !== 'Inter') jobs.push(loadCapFont(look.capFont));
+    await Promise.race([Promise.all(jobs), new Promise(r => setTimeout(r, 3000))]);
+  } catch (e) { }
+}
+function hasRealAudio() {
+  return project.tracks.some(tr => !tr.hidden && tr.clips.some(c => {
+    const src = sources.get(c.src);
+    return src && (src.buf || src.blob);
+  }));
+}
+async function renderAudioMix(s, e) {
+  const durSec = Math.max(0.01, e - s);
+  const items = [];
+  for (const tr of project.tracks) {
+    if (tr.hidden) continue;
+    for (const c of tr.clips) {
+      if (c.start + c.len <= s + 0.002 || c.start >= e - 0.002) continue;
+      const buf = await ensureAudioBuf(c.src);
+      if (buf) items.push({ c, buf });
+    }
+  }
+  if (!items.length) return null;
+  const sr = 48000, len = Math.max(1, Math.ceil(durSec * sr));
+  const offCtx = new OfflineAudioContext(2, len, sr);
+  let scheduled = 0;
+  for (const { c, buf } of items) {
+    const playStart = Math.max(0, c.start - s);
+    const clipSkip = Math.max(0, s - c.start);
+    const bufOffset = c.offset + clipSkip;
+    const avail = Math.min(c.len - clipSkip, buf.duration - bufOffset, durSec - playStart);
+    if (avail <= 0.002 || bufOffset >= buf.duration) continue;
+    const node = offCtx.createBufferSource();
+    node.buffer = buf;
+    node.connect(offCtx.destination);
+    node.start(playStart, bufOffset, avail);
+    scheduled++;
+  }
+  if (!scheduled) return null;
+  return offCtx.startRendering();
+}
 function setExportUI(on, msg, frac) {
   $('#exportProg').hidden = !on; $('#btnExport').hidden = on; $('#btnExportClose').disabled = on;
   document.querySelectorAll('#exportModal .dialog > :not(#exportProg):not(.dialog-head):not(#syncNote)').forEach(el => { el.style.pointerEvents = on ? 'none' : ''; el.style.opacity = on ? '.5' : ''; });
@@ -1906,7 +3094,7 @@ async function exportVideo(opts = {}) {
   }
   exporting = true; cancelExport = false;
   setExportUI(true, 'Getting ready…', 0);
-  let writable = null, bgSrc = null, fillSrc = null;
+  let writable = null, bgSrc = null, fillSrc = null, out = null;
   try {
     try { await loadMB(); } catch (err) { throw new Error('the video encoder could not be loaded. Check your internet connection.'); }
     if (typeof window.VideoEncoder !== 'function') throw new Error('this browser can\'t make videos. Use Chrome or Edge.');
@@ -1922,20 +3110,41 @@ async function exportVideo(opts = {}) {
     const L0 = getLayout(w, h, look, s), times = Array.from({ length: total }, (_, i) => s + i / fps);
     if (cfg.bg === 'normal' && look.bgMode === 'media') bgSrc = await videoFrames('bg', w, h, times);
     if (look.fill === 'media') fillSrc = await videoFrames('fill', L0.lanesW * L0.scale, L0.lanesH * L0.scale, times);
+    setExportUI(true, 'Mixing audio…', 0);
+    const mixedAudio = await renderAudioMix(s, e);
     let target;
     if (handle) { writable = await handle.createWritable(); target = new MB.StreamTarget(writable, { chunked: true }); }
     else target = new MB.BufferTarget();
     const format = fmt.box === 'mp4' ? new MB.Mp4OutputFormat({ fastStart: handle ? false : 'in-memory' }) : new MB.WebMOutputFormat();
     const output = new MB.Output({ format, target });
+    out = output;
     const canvas = typeof OffscreenCanvas === 'function' ? new OffscreenCanvas(w, h) : Object.assign(document.createElement('canvas'), { width: w, height: h });
     const ctx = canvas.getContext('2d', { alpha: transparent });
     const source = new MB.CanvasSource(canvas, Object.assign({ codec: fmt.codec, quality, keyFrameInterval: 2 }, extra));
     output.addVideoTrack(source, { frameRate: fps });
+    let audioSource = null, audioIncluded = false;
+    if (mixedAudio && typeof window.AudioEncoder === 'function') {
+      const supported = format.getSupportedAudioCodecs();
+      const preferred = (fmt.box === 'mp4' ? ['aac', 'opus', 'mp3', 'flac'] : ['opus', 'vorbis']).filter(c => supported.includes(c));
+      const audioCodec = await MB.getFirstEncodableAudioCodec(preferred.length ? preferred : supported, {
+        numberOfChannels: mixedAudio.numberOfChannels, sampleRate: mixedAudio.sampleRate,
+      });
+      if (audioCodec) {
+        audioSource = new MB.AudioBufferSource({ codec: audioCodec, quality: new MB.Quality('high') });
+        output.addAudioTrack(audioSource);
+        audioIncluded = true;
+      }
+    }
     await output.start();
+    let audioErr = null;
+    const audioDone = audioSource
+      ? audioSource.add(mixedAudio).then(() => audioSource.close()).catch(err => { audioErr = err; })
+      : Promise.resolve();
     const t0 = performance.now(), bg = cfg.bg === 'normal' ? 'normal' : cfg.bg === 'green' ? 'green' : 'transparent';
     for (let i = 0; i < total; i++) {
       if (cancelExport) {
         await output.cancel(); writable = null;
+        await audioDone;
         setExportUI(false); toast('Export cancelled' + (handle ? '. You can delete the unfinished file.' : ''));
         return;
       }
@@ -1950,15 +3159,19 @@ async function exportVideo(opts = {}) {
         await yieldNow();
       }
     }
+    source.close();
     setExportUI(true, 'Finishing…', 1);
+    await audioDone;
+    if (audioErr) throw audioErr;
     await output.finalize(); writable = null;
     if (!handle) download(new Blob([target.buffer], { type: fmt.box === 'mp4' ? 'video/mp4' : 'video/webm' }), fileName);
-    window.__lastExport = { codec: fmt.codec, box: fmt.box, w, h, fps, frames: total, bytes: handle ? null : target.buffer.byteLength, seconds: (performance.now() - t0) / 1000 };
+    window.__lastExport = { codec: fmt.codec, box: fmt.box, w, h, fps, frames: total, audio: audioIncluded, bytes: handle ? null : target.buffer.byteLength, seconds: (performance.now() - t0) / 1000 };
     setExportUI(false);
-    toast(`Video saved: ${fileName}`);
+    toast(mixedAudio && !audioIncluded ? `Video saved without audio (no supported audio encoder): ${fileName}` : `Video saved: ${fileName}`);
   } catch (err) {
     console.error(err);
     setExportUI(false);
+    if (out && out.state === 'started') { try { await out.cancel(); } catch (e) { } }
     toast('Export failed: ' + (err && err.message || err), true);
     if (writable) { try { await writable.abort(); } catch (e) { } }
   } finally {
@@ -2018,9 +3231,11 @@ function syncRangeInfo() {
   if (document.activeElement !== si) si.value = num(s, 1);
   if (document.activeElement !== ei) ei.value = num(e, 1);
   $('#rangeInfo').textContent = `${w} × ${h} · ${exportCfg.fps} fps · ${fmtClock(s)} to ${fmtClock(e)} (${fmtDur(e - s)})`;
-  $('#syncNote').textContent = s > 0
-    ? `The video has no sound. In your editor, cut the first ${num(s, 1)} seconds off the song, then line it up with the start of the video.`
-    : 'The video has no sound. In your editor, line the song up with the very start of the video.';
+  $('#syncNote').textContent = hasRealAudio()
+    ? (s > 0
+      ? `The video includes the song's sound, starting at ${fmtClock(s)} of the song.`
+      : 'The video includes the song\'s sound.')
+    : 'The video has no sound yet. Add audio to a track to include it.';
 }
 const saveExportCfg = () => { const { whole, start, end, ...keep } = exportCfg; LS.set('relab.export2', keep); };
 const setExport = (k, v, relayout) => { if (exporting) return; exportCfg[k] = v; saveExportCfg(); syncExportUI(); if (relayout) { layoutPreview(); if (formatSupport) checkFormats(); } };
@@ -2067,18 +3282,102 @@ function confirmBox(title, text, yes) {
 }
 let confirmEsc = null;
 async function newProject() {
-  if (!await confirmBox('Start a new project?', 'This removes all tracks, audio, pictures and videos, and resets the style. This can\'t be undone.', 'Start new project')) return;
+  if (!await confirmBox('Reset everything?', 'This removes all tracks, audio, pictures, videos and captions, and puts every setting back to default. This can\'t be undone.', 'Reset everything')) return;
   pause();
   for (const m of media.values()) { URL.revokeObjectURL(m.url); if (m.el && m.el.remove) m.el.remove(); }
   media.clear(); sources.clear();
   project = blankProject(); look = normLook(null);
-  sel = { track: null, clip: null }; curT = 0; scrollY = 0;
+  sel = { track: null, clip: null, cap: null }; curT = 0; scrollY = 0; tlScrollT = 0; capClipboard = null;
   undoStack.length = 0; redoStack.length = 0;
-  exportCfg.whole = true; exportCfg.start = 0; exportCfg.end = 0; exportCfg.name = '';
+  exportCfg = Object.assign({}, DEFAULT_EXPORT, { whole: true, start: 0, end: 0 });
   try { await DB.clear('audio'); await DB.clear('media'); } catch (e) { /* storage unavailable */ }
   afterChange({ style: true });
-  toast('New project started');
+  toast('Everything reset');
 }
+
+/* =====================================================================
+   Import / save settings
+   ===================================================================== */
+let importFile = null;
+function openImport() {
+  importFile = null;
+  $('#importName').textContent = 'No file chosen yet.';
+  $('#btnImportGo').disabled = true;
+  $('#importModal').hidden = false;
+}
+const settingsParts = () => new Set([...document.querySelectorAll('#importParts [data-part]')].filter(x => x.checked).map(x => x.dataset.part));
+function settingsSnapshot(parts) {
+  const out = { app: 'relab-settings', v: 1 };
+  if (parts.has('style') || parts.has('captions')) {
+    out.look = {};
+    for (const k of Object.keys(look)) if (k.startsWith('cap') ? parts.has('captions') : parts.has('style')) out.look[k] = look[k];
+  }
+  if (parts.has('people') || parts.has('captions')) out.project = {};
+  if (parts.has('people')) Object.assign(out.project, { bpm: project.bpm, people: project.people });
+  if (parts.has('captions')) out.project.captions = project.captions;
+  if (parts.has('export')) out.export = (({ whole, start, end, ...keep }) => keep)(exportCfg);
+  return out;
+}
+function saveSettings() {
+  const parts = settingsParts();
+  if (!parts.size) { toast('Tick at least one thing to export', true); return; }
+  const blob = new Blob([JSON.stringify(settingsSnapshot(parts), null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'relab-settings.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  $('#importModal').hidden = true;
+  toast('Settings file saved');
+}
+function applyImport() {
+  if (!importFile) return;
+  const parts = settingsParts();
+  if (!parts.size) { toast('Pick at least one thing to import', true); return; }
+  const src = importFile.look || {}, proj = importFile.project || {};
+  pushUndo();
+  if (parts.has('style') && importFile.look) {
+    const keep = { fillMedia: look.fillMedia, bgMedia: look.bgMedia };
+    if (!parts.has('captions')) for (const k of CAP_KEYS) keep[k] = look[k];   // a style-only file must not reset captions
+    look = normLook(Object.assign({}, src, keep));
+  }
+  if (parts.has('captions') && Array.isArray(proj.captions)) {
+    for (const k of CAP_KEYS) if (k in src) look[k] = src[k];
+    project.captions = normProject({ captions: proj.captions }).captions;
+    sel.cap = null;
+  }
+  if (parts.has('people') && Array.isArray(proj.people)) {
+    project.people = (Array.isArray(proj.people) ? proj.people : []).map(p => Object.assign({}, p, { pic: null }));
+    project.tracks.forEach(t => { if (t.person && !findPerson(t.person)) t.person = null; });
+    if (Number.isFinite(+proj.bpm)) project.bpm = +proj.bpm;
+  }
+  if (parts.has('export') && importFile.export) {
+    exportCfg = Object.assign({}, DEFAULT_EXPORT, importFile.export, { whole: true, start: 0, end: 0 });
+    saveExportCfg(); syncExportUI();
+  }
+  $('#importModal').hidden = true;
+  afterChange({ style: true });
+  toast('Settings imported (Ctrl+Z to undo)');
+}
+$('#btnImport').onclick = openImport;
+$('#btnImportClose').onclick = () => { $('#importModal').hidden = true; };
+$('#btnImportPick').onclick = () => $('#fileSettings').click();
+$('#btnImportSave').onclick = saveSettings;
+$('#btnImportGo').onclick = applyImport;
+$('#fileSettings').addEventListener('change', async e => {
+  const f = e.target.files[0];
+  e.target.value = '';
+  if (!f) return;
+  try { importFile = JSON.parse(await f.text()); } catch (err) { importFile = null; }
+  if (!importFile || importFile.app !== 'relab-settings') {
+    importFile = null;
+    toast('That is not a ReLab settings file', true);
+    return;
+  }
+  $('#importName').textContent = f.name;
+  $('#btnImportGo').disabled = false;
+});
+$('#importModal').addEventListener('pointerdown', e => { if (e.target.id === 'importModal') $('#importModal').hidden = true; });
 
 /* =====================================================================
    Wiring
@@ -2108,18 +3407,28 @@ document.addEventListener('keydown', e => {
   const tag = (e.target.tagName || '').toLowerCase();
   if (e.key === 'Escape') {
     if (!$('#confirmModal').hidden && confirmEsc) { confirmEsc(); return; }
+    if (!$('#importModal').hidden) { $('#importModal').hidden = true; return; }
     if (pop) { closeColor(); return; }
     if (!$('#exportModal').hidden) { closeExport(); return; }
   }
-  if ((tag === 'input' && !['range', 'checkbox', 'color'].includes(e.target.type)) || tag === 'textarea') return;
-  if (!$('#exportModal').hidden || !$('#confirmModal').hidden) return;
+  if ((tag === 'input' && !['range', 'checkbox', 'color'].includes(e.target.type)) || tag === 'textarea' || tag === 'select') return;
+  if (!$('#exportModal').hidden || !$('#confirmModal').hidden || !$('#importModal').hidden) return;
   const mod = e.ctrlKey || e.metaKey;
   if (mod && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
   if (mod && e.key.toLowerCase() === 'y') { e.preventDefault(); redo(); return; }
+  if (mod && !$('#tab-captions').hidden) {
+    const k = e.key.toLowerCase();
+    if (k === 'c' && sel.cap) { e.preventDefault(); copySelectedCap(); return; }
+    if (k === 'v' && capClipboard) { e.preventDefault(); pasteCap(); return; }
+  }
   if (mod) return;
   if (e.code === 'Space') { e.preventDefault(); togglePlay(); }
-  else if (e.key === 'Delete' || e.key === 'Backspace') { if (sel.clip) { e.preventDefault(); deleteSelectedClip(); } }
-  else if (e.key === 'Escape') { if (sel.clip) select(sel.track, null); else if (sel.track) select(null, null); }
+  else if (e.key === 'Delete' || e.key === 'Backspace') {
+    const capTab = !$('#tab-captions').hidden;
+    if (capTab && sel.cap) { e.preventDefault(); deleteSelectedCap(); }
+    else if (sel.clip) { e.preventDefault(); deleteSelectedClip(); }
+  }
+  else if (e.key === 'Escape') { if (sel.cap) selectCap(null); else if (sel.clip) select(sel.track, null); else if (sel.track) select(null, null); }
   else if (e.key === 'Home') setTime(0);
   else if (e.key === '+' || e.key === '=') $('#zoomIn').click();
   else if (e.key === '-') $('#zoomOut').click();
@@ -2173,7 +3482,7 @@ async function restore() {
       if (meta.synth) sources.set(id, makeSampleSource(meta.synth.kind, meta.synth.duration, meta.synth.seed, id, meta.name));
       else {
         const rec = await DB.get('audio', id);
-        if (rec && rec.peak) sources.set(id, { id, name: rec.name || meta.name, peak: rec.peak, max: rec.max, duration: rec.duration });
+        if (rec && rec.peak) sources.set(id, { id, name: rec.name || meta.name, peak: rec.peak, max: rec.max, duration: rec.duration, blob: rec.blob || null });
         else if (rec && rec.blob) {     // saved by an older version: rebuild the waveform once, then keep only that
           const pk = computePeaks(await decodeFile(rec.blob));
           sources.set(id, Object.assign({ id, name: meta.name || stripExt(rec.name || 'audio') }, pk));
@@ -2210,6 +3519,7 @@ renderTrackList(); updateUndoUI();
 $('#scrub').max = songEnd(); $('#durLabel').textContent = fmtClock(songEnd());
 syncExportUI();
 layoutPreview();
+if (LS.get('relab.capTl', false)) setCapTlOpen(true);
 Promise.all([ensureMedia(look.fillMedia), ensureMedia(look.bgMedia)]).then(() => { syncStyleUI(); markDirty(); });
 loadPeoplePics();
 restore().then(cleanStorage);

@@ -30,8 +30,8 @@ html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font:13px/
 header.top{display:flex;align-items:center;gap:8px;padding:0 14px 0 16px;border-bottom:1px solid var(--line);background:var(--panel)}
 .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:16px;letter-spacing:-.01em}
 .top-actions{margin-left:auto;display:flex;gap:6px;align-items:center}
-.top-actions .tnav{width:34px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;color:var(--dim)}
-.top-actions .tnav:hover{color:var(--text)}
+.tnav{width:34px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;color:var(--dim)}
+.tnav:hover{color:var(--text)}
 .top-actions .danger{color:#ff9b9b;border-color:#5c2a2a}
 .top-actions .danger:hover{background:#3a1d1d;border-color:#7c3a3a;color:var(--hi)}
 html[data-theme=light] .top-actions .danger{color:#b42318;border-color:#e5b4ae}
@@ -66,8 +66,8 @@ button.ghost:disabled:hover{background:transparent;border-color:transparent}
 #view{display:block;box-shadow:0 12px 40px rgba(0,0,0,.6);touch-action:none;position:relative;z-index:1;transition:width .16s ease,height .16s ease}
 #mediaHost{position:absolute;right:0;bottom:0;width:2px;height:2px;overflow:hidden;opacity:.01;pointer-events:none;z-index:0}
 #mediaHost video{width:2px;height:2px}
-.drop-hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:var(--hi);color:var(--on-hi);font-weight:600;padding:7px 14px;border-radius:20px;pointer-events:none;opacity:0;transition:opacity .12s;z-index:3}
-.drop-hint.on{opacity:1}
+.drop-hint{position:absolute;left:50%;top:14px;transform:translate(-50%,-6px);background:var(--hi);color:var(--on-hi);font-weight:600;padding:7px 14px;border-radius:20px;pointer-events:none;visibility:hidden;transition:transform .14s cubic-bezier(.16,1,.3,1),visibility .14s;z-index:3}
+.drop-hint.on{transform:translate(-50%,0);visibility:visible}
 .restoring{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--line2);padding:7px 14px;border-radius:20px;z-index:3;font-size:12px}
 .bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .bar input[type=range]{flex:1;min-width:120px}
@@ -227,8 +227,8 @@ details.adv[open] summary::after{transform:rotate(45deg)}
 .bar2 > div{height:100%;width:0;background:var(--hi);transition:width .1s}
 #exportStatus{font-size:12px;font-variant-numeric:tabular-nums;color:var(--text);margin-bottom:8px}
 button.big{width:100%;padding:12px;font-size:14px;margin-top:12px}
-#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--panel2);border:1px solid var(--line2);color:var(--text);padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:.2s;max-width:min(560px,90vw);z-index:90;box-shadow:0 10px 30px rgba(0,0,0,.4)}
-#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(16px) scale(.97);background:var(--panel2);border:1px solid var(--line2);color:var(--text);padding:10px 16px;border-radius:10px;visibility:hidden;pointer-events:none;transition:transform .18s cubic-bezier(.16,1,.3,1),visibility .18s;max-width:min(560px,90vw);z-index:90;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#toast.on{transform:translateX(-50%) translateY(0) scale(1);visibility:visible}
 #toast.err{border-color:#7a3333;background:#2a1a1a}
 html[data-theme=light] #toast.err{border-color:#e2b4b0;background:#fdeceb}
 /* captions + timeline */
@@ -257,16 +257,15 @@ html[data-theme=light] #toast.err{border-color:#e2b4b0;background:#fdeceb}
 .font-pop .fitem.on{background:var(--hi);color:var(--on-hi)}
 .cap-item .cap-c{font-size:10px;color:#9ad;border:1px solid #2f4a5c;border-radius:20px;padding:0 5px;flex:none}
 .import-parts{margin:10px 0 4px;border-top:1px solid var(--line);padding-top:8px}
-@keyframes relabFade{from{opacity:0}to{opacity:1}}
-@keyframes relabPop{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
-.modal{animation:relabFade .16s ease}
-.dialog{animation:relabPop .2s cubic-bezier(.22,1,.36,1)}
-.tab-body{animation:relabFade .18s ease}
-details.adv .adv-body{animation:relabFade .16s ease}
+@keyframes relabRise{from{transform:translateY(12px) scale(.97)}to{transform:none}}
+@keyframes relabSlide{from{transform:translateY(9px)}to{transform:none}}
+.dialog{animation:relabRise .2s cubic-bezier(.16,1,.3,1)}
+.tab-body{animation:relabSlide .22s cubic-bezier(.16,1,.3,1)}
+details.adv .adv-body{animation:relabSlide .18s cubic-bezier(.16,1,.3,1)}
 .seg button,.zoom button,.tabs button,.ttype{transition:background .15s ease,color .15s ease,border-color .15s ease}
 .tcard{transition:border-color .15s ease,background .15s ease}
 .cap-item,.formats button{transition:background .15s ease,border-color .15s ease,color .15s ease}
-@media (prefers-reduced-motion: reduce){*{transition:none !important}}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
 @media (max-width: 920px){
   #app{height:auto;min-height:100vh}
   .main{grid-template-columns:1fr}
@@ -282,6 +281,10 @@ details.adv .adv-body{animation:relabFade .16s ease}
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 10v4M7 6v12M11 3v18M15 8v8M19 5v14"/></svg>
       ReLab
     </div>
+    <button id="btnTheme" class="ghost tnav" title="Switch to light theme" aria-label="Switch theme">
+      <svg class="i-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+    </button>
     <div class="top-actions">
       <button id="btnUndo" class="ghost tnav" title="Undo (Ctrl+Z)" aria-label="Undo"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h9a7 7 0 0 1 0 14h-3"/></svg></button>
       <button id="btnRedo" class="ghost tnav" title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9h-9a7 7 0 0 0 0 14h3"/></svg></button>
@@ -292,10 +295,6 @@ details.adv .adv-body{animation:relabFade .16s ease}
         <button data-v="square" title="Square 1:1" aria-label="Square 1:1"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="3.5" width="13" height="13" rx="2"/></svg></button>
       </div>
       <span class="vsep"></span>
-      <button id="btnTheme" class="ghost tnav" title="Switch to light theme" aria-label="Switch theme">
-        <svg class="i-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg>
-        <svg class="i-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
-      </button>
       <button id="btnImport" class="ghost" title="Import settings from a file, or export yours to one">Import or export settings</button>
       <button id="btnNew" class="danger" title="Clear everything and start over">Reset everything</button>
       <button id="btnExportOpen" class="primary">Export video</button>
@@ -700,7 +699,6 @@ const rgba = (h, a) => { const [r, g, b] = hexToRgb(h); return `rgba(${r},${g},$
 function mixHex(a, b, t) { const A = hexToRgb(a), B = hexToRgb(b); return rgbToHex(A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t, A[2] + (B[2] - A[2]) * t); }
 const shade = (h, amt) => amt >= 0 ? mixHex(h, '#ffffff', amt) : mixHex(h, '#000000', -amt);
 const isHex = s => /^#?[0-9a-f]{6}$/i.test(s);
-function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const pad2 = n => String(n).padStart(2, '0');
 function fmtClock(t, decimals = 1) {
   t = Math.max(0, t);
@@ -905,43 +903,6 @@ async function ensureAudioBuf(id) {
 }
 function arrMax(a) { let m = 0; for (let i = 0; i < a.length; i++) if (a[i] > m) m = a[i]; return m || 1; }
 
-/* Sample waveforms for "try a sample". Same seed, same shape. */
-function makeSampleSource(kind, duration, seed, id, name) {
-  const rnd = mulberry32(seed), nb = Math.ceil(duration * BPS), peak = new Float32Array(nb), beat = 0.5;
-  const NZ = 64, nzLen = Math.ceil(duration * NZ * 4) + 4, nz = new Float32Array(nzLen);
-  for (let i = 0; i < nzLen; i++) nz[i] = rnd();
-  const noise = t => { const x = t * NZ, i = Math.min(nzLen - 2, Math.floor(x)), f = x - i, s = f * f * (3 - 2 * f); return nz[i] + (nz[i + 1] - nz[i]) * s; };
-  if (kind === 'mix') {
-    const sec = beat * 16, lv = Array.from({ length: Math.ceil(duration / sec) + 2 }, () => 0.55 + rnd() * 0.4);
-    for (let b = 0; b < nb; b++) {
-      const t = b / BPS, si = Math.floor(t / sec), fr = (t % sec) / sec;
-      const lvl = lv[si] + (lv[si + 1] - lv[si]) * Math.max(0, (fr - 0.9) / 0.1), ph = (t % beat) / beat;
-      const sn = (Math.floor(t / beat) % 2 === 1) ? Math.exp(-ph * 10) * 0.6 : 0;
-      const fade = Math.max(0, Math.min(1, t / 0.35, (duration - t) / 1.2));
-      peak[b] = lvl * (0.42 + 0.3 * Math.exp(-ph * 7) + 0.16 * sn + 0.16 * noise(t) + 0.12 * noise(t * 3.5)) * (0.7 + 0.3 * rnd()) * fade;
-    }
-  } else {
-    const ad = kind === 'adlib';
-    let t = ad ? 1.5 + rnd() * 3 : 0.4 + rnd() * 1.5;
-    while (t < duration - 0.8) {
-      const plen = ad ? 0.5 + rnd() * 1.4 : 1.6 + rnd() * 3.4, pAmp = 0.65 + rnd() * 0.35, pe = Math.min(duration - 0.3, t + plen);
-      let s = t;
-      while (s < pe) {
-        const sl = 0.1 + rnd() * 0.3, a = pAmp * (0.4 + rnd() * 0.6), e = Math.min(pe, s + sl), vib = rnd() * 6;
-        for (let b = Math.floor(s * BPS); b < Math.min(nb, Math.ceil(e * BPS)); b++) {
-          const tt = b / BPS, x = clamp((tt - s) / Math.max(1e-3, e - s), 0, 1);
-          const env = x < 0.14 ? Math.pow(x / 0.14, 0.7) : Math.exp(-(x - 0.14) * 1.7) * (1 - Math.pow(x, 6));
-          const v = a * env * (0.74 + 0.26 * Math.sin(tt * 34 + vib)) * (0.55 + 0.45 * noise(tt * 3.5)) * (0.68 + 0.32 * rnd());
-          if (v > peak[b]) peak[b] = v;
-        }
-        s += sl * (0.7 + rnd() * 0.45);
-      }
-      t = pe + (ad ? 1.2 + rnd() * 4.5 : 0.5 + rnd() * 1.9);
-    }
-  }
-  return { id, name: name || kind, duration, peak, max: arrMax(peak) };
-}
-
 /* ---------- clips + splitting where the audio goes quiet ---------- */
 const SPLIT = { db: -40, gap: 0.45, pad: 0.06, min: 0.2 };
 function splitClip(c) {
@@ -1044,26 +1005,6 @@ function duplicateTrack(tr) {
   sel = { track: copy.id, clip: null, cap: sel.cap };
   afterChange();
 }
-function loadSample() {
-  pushUndo();
-  const dur = 64, add = (name, type, kind, seed) => {
-    const id = uid();
-    sources.set(id, makeSampleSource(kind, dur, seed, id, name));
-    project.sources[id] = { name, synth: { kind, seed, duration: dur } };
-    const tr = newTrack(name);
-    tr.type = type; tr.split = type === 'vocal';
-    const c = { id: uid(), src: id, start: 0, offset: 0, len: dur };
-    tr.clips = tr.split ? splitClip(c) : [c];
-    project.tracks.push(tr);
-    return tr;
-  };
-  add('Instrumental', 'inst', 'mix', 11);
-  const singer = newPerson('Singer');
-  add('Lead vocal', 'vocal', 'vocal', 23).person = singer.id; add('Ad-libs', 'vocal', 'adlib', 37).person = singer.id;
-  curT = 15.8;
-  afterChange();
-}
-
 /* =====================================================================
    Pictures + videos for the clip fill and the background
    ===================================================================== */
@@ -1527,17 +1468,16 @@ function drawIcon(ctx, type, cx, cy, s, color, bg) {
     for (const [x, h] of bars) { ctx.moveTo(x, -h); ctx.lineTo(x, h); }
     ctx.stroke();
   } else {
-    // Piano octave: 7 white keys with 5 black keys, filled with the panel colour so they read as keys
-    ctx.lineWidth = 0.068;
-    rr(ctx, -0.46, -0.32, 0.92, 0.64, 0.08); ctx.stroke();
-    const w = 0.92 / 7;
-    ctx.beginPath();
-    for (let i = 1; i < 7; i++) { const x = -0.46 + w * i; ctx.moveTo(x, 0.02); ctx.lineTo(x, 0.32); }
-    ctx.stroke();
-    for (const i of [1, 2, 4, 5, 6]) {
-      rr(ctx, -0.46 + w * i - w * 0.3, -0.32, w * 0.6, 0.34, 0.03);
-      ctx.fillStyle = bg || color; ctx.fill();
-      ctx.strokeStyle = color; ctx.stroke();
+    // Keyboard: a solid body with the black keys and white-key gaps cut out in the panel colour,
+    // so the silhouette still reads at small sizes.
+    ctx.fillStyle = color;
+    rr(ctx, -0.46, -0.3, 0.92, 0.6, 0.09); ctx.fill();
+    ctx.fillStyle = bg || '#000';
+    const w = 0.92 / 4;
+    for (let i = 1; i < 4; i++) ctx.fillRect(-0.46 + w * i - 0.011, 0.05, 0.022, 0.25);
+    for (let i = 0; i < 3; i++) {
+      const x = -0.46 + w * (i + 0.5);
+      rr(ctx, x - w * 0.27, -0.26, w * 0.54, 0.31, 0.02); ctx.fill();
     }
   }
   ctx.restore();
@@ -2203,7 +2143,7 @@ function nudgeClip(dt) {
 /* Track icon choices. These only change the icon drawn in the player header. */
 const TRACK_ICONS = {
   vocal: { name: 'Microphone', svg: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>' },
-  inst: { name: 'Keyboard', svg: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M5.2 13.4v5.6M7.9 13.4v5.6M10.6 13.4v5.6M13.4 13.4v5.6M16.1 13.4v5.6M18.8 13.4v5.6" stroke-linecap="round"/><path d="M5.6 5h1.9v8.4H5.6zM8.3 5h1.9v8.4H8.3zM13.8 5h1.9v8.4h-1.9zM16.5 5h1.9v8.4h-1.9zM19.2 5h1.9v8.4h-1.9z" fill="currentColor" stroke="none"/></svg>' },
+  inst: { name: 'Keyboard', svg: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M2.5 12.2h19M7.25 12.2V18M12 12.2V18M16.75 12.2V18" stroke-linecap="round"/><path d="M6.1 6h2.3v6.2H6.1zM10.85 6h2.3v6.2h-2.3zM15.6 6h2.3v6.2h-2.3z" fill="currentColor" stroke="none"/></svg>' },
   guitar: { name: 'Guitar', svg: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.8 12.4 17 3.8"/><path d="m15.6 3.2 2.6 1.6"/><circle cx="8" cy="16" r="5.2"/><circle cx="8.4" cy="15.6" r="1.5"/></svg>' },
   drums: { name: 'Drums', svg: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="9.5" rx="6.5" ry="2.2"/><path d="M5.5 9.5v5c0 1.2 2.9 2.2 6.5 2.2s6.5-1 6.5-2.2v-5M8 3.2 11.6 7.6M16 3.2 12.4 7.6"/></svg>' },
   headphones: { name: 'Headphones', svg: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.5v-2a8 8 0 0 1 16 0v2"/><rect x="2.7" y="13.2" width="4" height="6.6" rx="1.8"/><rect x="17.3" y="13.2" width="4" height="6.6" rx="1.8"/></svg>' },
@@ -3567,16 +3507,13 @@ async function restore() {
   for (const id of ids) {
     const meta = project.sources[id] || {};
     try {
-      if (meta.synth) sources.set(id, makeSampleSource(meta.synth.kind, meta.synth.duration, meta.synth.seed, id, meta.name));
-      else {
-        const rec = await DB.get('audio', id);
-        if (rec && rec.peak) sources.set(id, { id, name: rec.name || meta.name, peak: rec.peak, max: rec.max, duration: rec.duration, blob: rec.blob || null });
-        else if (rec && rec.blob) {     // saved by an older version: rebuild the waveform once, then keep only that
-          const pk = computePeaks(await decodeFile(rec.blob));
-          sources.set(id, Object.assign({ id, name: meta.name || stripExt(rec.name || 'audio') }, pk));
-          DB.put('audio', id, Object.assign({ name: meta.name || stripExt(rec.name || 'audio') }, pk)).catch(() => { });
-        } else missing.push(meta.name || 'audio');
-      }
+      const rec = await DB.get('audio', id);
+      if (rec && rec.peak) sources.set(id, { id, name: rec.name || meta.name, peak: rec.peak, max: rec.max, duration: rec.duration, blob: rec.blob || null });
+      else if (rec && rec.blob) {     // saved by an older version: rebuild the waveform once, then keep only that
+        const pk = computePeaks(await decodeFile(rec.blob));
+        sources.set(id, Object.assign({ id, name: meta.name || stripExt(rec.name || 'audio') }, pk));
+        DB.put('audio', id, Object.assign({ name: meta.name || stripExt(rec.name || 'audio') }, pk)).catch(() => { });
+      } else missing.push(meta.name || 'audio');
     } catch (e) { console.warn(e); missing.push(meta.name || 'audio'); }
     markDirty();
   }
@@ -3614,7 +3551,7 @@ ensureFonts().then(markDirty);
 if (document.fonts) document.fonts.addEventListener('loadingdone', markDirty);
 requestAnimationFrame(tick);
 
-window.ReLab = { trackActivity, importAvatar, newPerson, get project() { return project; }, get look() { return look; }, sources, media, render, exportVideo, setTime, getT, addAudio, addTrack, loadSample, exportDims, importMedia, get exportCfg() { return exportCfg; } };
+window.ReLab = { trackActivity, importAvatar, newPerson, get project() { return project; }, get look() { return look; }, sources, media, render, exportVideo, setTime, getT, addAudio, addTrack, exportDims, importMedia, get exportCfg() { return exportCfg; } };
 </script>
 </body>
 </html>
